@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Acquiry Archive</title>
+<meta name="claude:search" content="Interactive web demo of Acquiry Archive, a tool that turns a firm's project archive into a licence-ready dataset. Click through engagements, a live run dashboard with progress and speed, owner questions, review of every file's outcome, sorting rules, and deliverables such as a fingerprinted manifest. Clean light interface with a navy sidebar; sample data from fictional archives.">
+<style>:root{
+  color-scheme:light;
+  --navy:#0b1729;--navy2:#13233b;--navy3:#1e3150;--nmut:#8fa1ba;
+  --bg:#f5f7fa;--card:#fff;--ink:#0d1b2e;--ink2:#334359;--mut:#66768c;--ln:#e3e8ef;--ln2:#eef2f6;
+  --acc:#086ad8;--acc2:#e9f2fd;--acc3:#cfe2fb;
+  --inc:#0b8a5f;--rev:#c98a0b;--tp:#c93c3c;--held:#6a4fd8;--nfs:#7a879a;--unr:#2b3442;
+  --r:10px;--sh:0 1px 2px rgba(13,27,46,.05),0 4px 16px rgba(13,27,46,.04);
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg);
+  -webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+button,input,select,textarea{font:inherit;color:inherit}
+.app{display:grid;grid-template-columns:248px 1fr;min-height:100vh;align-items:stretch}
+
+/* sidebar */
+.side{background:var(--navy);color:#dfe7f2;display:flex;flex-direction:column;min-height:100vh}
+.side .sidefoot{position:sticky;bottom:0;background:var(--navy)}
+.brand{padding:26px 24px 22px;border-bottom:1px solid var(--navy2)}
+.brand img{height:22px;display:block}
+.brand small{display:block;margin-top:10px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--nmut)}
+.nav{padding:14px 12px;flex:1;overflow:auto}
+.nav .grp{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#6f829c;padding:14px 12px 6px}
+.nav a{display:flex;align-items:center;gap:11px;padding:9px 12px;border-radius:8px;color:#c8d3e2;font-weight:500;text-decoration:none;margin:1px 0}
+.nav a:hover{background:var(--navy2);color:#fff}
+.nav a.on{background:var(--navy3);color:#fff}
+.nav a svg{width:17px;height:17px;flex:none;opacity:.85}
+.nav a .badge{margin-left:auto;background:var(--acc);color:#fff;border-radius:20px;font-size:11px;padding:0 7px;line-height:18px}
+.nav .client{padding:4px 12px 10px;color:#fff;font-weight:600;font-size:15px;line-height:1.3}
+.nav .client small{display:block;color:var(--nmut);font-weight:400;font-size:12px;margin-top:2px}
+.sidefoot{padding:16px 24px 20px;border-top:1px solid var(--navy2);font-size:12px;color:#7d90aa;line-height:1.5}
+.sidefoot b{color:#b9c6d8;font-weight:500;display:flex;align-items:center;gap:7px}
+.sidefoot b i{width:7px;height:7px;border-radius:50%;background:#2fbf71;display:inline-block}
+
+/* main */
+.main{min-width:0}
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding:30px 40px 22px;flex-wrap:wrap}
+.top h1{margin:0;font-size:24px;font-weight:650;letter-spacing:-.015em}
+.top .sub{color:var(--mut);margin-top:4px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.crumb{font-size:12px;color:var(--mut);margin-bottom:6px;letter-spacing:.02em}
+.crumb a{color:var(--mut)}
+.page{padding:0 40px 60px}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+
+/* controls */
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--ln);background:#fff;border-radius:8px;padding:8px 14px;font-weight:550;cursor:pointer;
+  transition:background .12s,border-color .12s,box-shadow .12s;white-space:nowrap;text-decoration:none!important;color:var(--ink)}
+.btn:hover{border-color:#cdd6e1;background:#fbfcfd}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.pri:hover{background:#075fc2}
+.btn.dark{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn.ghost{border-color:transparent;background:transparent;color:var(--acc)}
+.btn.danger{color:var(--tp)}
+.btn.sm{padding:5px 10px;font-size:13px}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.btn svg{width:15px;height:15px}
+input[type=text],input[type=number],select,textarea{border:1px solid var(--ln);border-radius:8px;padding:8px 11px;background:#fff;width:100%;outline:none;transition:border-color .12s,box-shadow .12s}
+input:focus,select:focus,textarea:focus{border-color:var(--acc);box-shadow:0 0 0 3px var(--acc2)}
+textarea{font:13px/1.55 var(--mono);resize:vertical}
+label.f{display:block;margin-bottom:16px}
+label.f>span{display:block;font-weight:600;font-size:13px;margin-bottom:6px}
+label.f>em{display:block;font-style:normal;color:var(--mut);font-size:12.5px;margin-top:5px}
+.check{display:flex;gap:10px;align-items:flex-start;margin:10px 0;cursor:pointer}
+.check input{margin-top:3px;accent-color:var(--acc)}
+.check b{display:block;font-weight:600}.check small{color:var(--mut)}
+.seg{display:inline-flex;border:1px solid var(--ln);border-radius:9px;padding:3px;background:var(--ln2);gap:3px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;padding:6px 13px;border-radius:7px;cursor:pointer;font-weight:550;color:var(--ink2)}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.seg button.on.INCLUDE,.seg button.on.include,.seg button.on.own{color:var(--inc)}
+.seg button.on.THIRD_PARTY,.seg button.on.third_party,.seg button.on.other{color:var(--tp)}
+.seg button.on.HELD,.seg button.on.hold{color:var(--held)}
+
+/* cards */
+.card{background:var(--card);border:1px solid var(--ln);border-radius:var(--r);box-shadow:var(--sh);padding:22px 24px;min-width:0}
+.card h3{margin:0 0 4px;font-size:15px;font-weight:650}
+.card .hint{color:var(--mut);margin:0 0 14px;font-size:13px}
+.eyebrow{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);font-weight:600}
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g21{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}.g12{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)}
+.mt{margin-top:18px}.mt2{margin-top:28px}
+.tile .eyebrow{margin-bottom:8px}.tile b{display:block;font-size:26px;font-weight:650;letter-spacing:-.02em;line-height:1.15}
+.tile span{color:var(--mut);font-size:13px}
+
+/* progress hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:18px}
+.pct{font-size:76px;font-weight:300;letter-spacing:-.04em;line-height:1;color:var(--ink)}
+.pct small{font-size:28px;color:var(--mut);margin-left:3px}
+.phase{font-size:19px;font-weight:600;margin:14px 0 3px}
+.phasesub{color:var(--mut)}
+.bar{height:8px;background:var(--ln2);border-radius:5px;overflow:hidden;margin:20px 0 22px}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:5px;transition:width .6s}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.step{position:relative;padding-top:20px}
+.step:before{content:"";position:absolute;left:0;right:-8px;top:6px;height:2px;background:var(--ln)}
+.step:last-child:before{right:50%}
+.step i{position:absolute;left:0;top:0;width:14px;height:14px;border-radius:50%;background:#fff;border:2px solid var(--ln);z-index:1}
+.step.done:before{background:var(--acc)}.step.done i{background:var(--acc);border-color:var(--acc)}
+.step.now i{border-color:var(--acc);box-shadow:0 0 0 4px var(--acc2)}
+.step.now:before{background:linear-gradient(90deg,var(--acc) 0,var(--acc) var(--p,0%),var(--ln) var(--p,0%))}
+.step b{display:block;font-weight:600;font-size:13px}.step span{color:var(--mut);font-size:12px}
+.step.todo b{color:var(--mut)}
+.big{font-size:40px;font-weight:300;letter-spacing:-.03em;line-height:1.1}
+.kv{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}
+.kv b{display:block;font-size:19px;font-weight:600}
+.spark{width:100%;height:74px;display:block}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:20px;padding:2px 10px;font-size:12px;font-weight:600;background:var(--ln2);color:var(--ink2)}
+.pill i{width:7px;height:7px;border-radius:50%;background:currentColor}
+.pill.running{background:#e5f6ee;color:var(--inc)}.pill.running i{animation:pulse 1.6s infinite}
+.pill.finished{background:var(--acc2);color:var(--acc)}
+.pill.stopped,.pill.waiting{background:#fff4dc;color:#9a6a06}
+.pill.error{background:#fde8e8;color:var(--tp)}
+@keyframes pulse{50%{opacity:.25}}
+.tag{display:inline-block;border:1px solid var(--ln);border-radius:6px;padding:0 7px;font-size:12px;color:var(--ink2);background:#fff}
+.where{font:12.5px/1.5 var(--mono);color:var(--ink2);background:var(--ln2);border-radius:8px;padding:10px 12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.log{font:12px/1.75 var(--mono);color:var(--ink2);max-height:260px;overflow:auto;white-space:pre-wrap;word-break:break-all}
+.log div{border-bottom:1px solid var(--ln2)}
+.warn{background:#fff8e6;border:1px solid #f3dfa6;color:#7a5604;border-radius:9px;padding:10px 14px;margin-bottom:14px}
+.err{background:#fdeeee;border:1px solid #f3c4c4;color:#8f2525;border-radius:9px;padding:10px 14px;margin:10px 0}
+.okmsg{background:#e9f7f0;border:1px solid #bfe6d2;color:#0b6b4b;border-radius:9px;padding:10px 14px;margin:10px 0}
+
+/* outcomes */
+.stack{display:flex;height:14px;border-radius:5px;overflow:hidden;background:var(--ln2);gap:2px}
+.stack i{display:block;height:100%}
+.legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 18px;margin-top:16px}
+.legend>div{display:flex;gap:10px;align-items:flex-start}
+.legend s{width:10px;height:10px;border-radius:3px;flex:none;margin-top:5px;text-decoration:none}
+.legend b{display:block;font-weight:600}.legend span{color:var(--mut);font-size:12.5px}
+.c-INCLUDE{background:var(--inc)}.c-REVIEW{background:var(--rev)}.c-THIRD_PARTY{background:var(--tp)}.c-HELD{background:var(--held)}
+.c-NOT_FOR_SALE{background:var(--nfs)}.c-UNREADABLE{background:var(--unr)}
+.chip{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:12px;white-space:nowrap}
+.chip:before{content:"";width:8px;height:8px;border-radius:2px;background:currentColor}
+.t-INCLUDE{color:var(--inc)}.t-REVIEW{color:var(--rev)}.t-THIRD_PARTY{color:var(--tp)}.t-HELD{color:var(--held)}.t-NOT_FOR_SALE{color:var(--nfs)}.t-UNREADABLE{color:var(--unr)}
+
+/* tables */
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);font-weight:600;text-align:left;padding:9px 10px;border-bottom:1px solid var(--ln);white-space:nowrap}
+.tbl td{padding:10px;border-bottom:1px solid var(--ln2);vertical-align:top}
+.tbl tr:last-child td{border-bottom:0}
+.tbl .n{text-align:right;white-space:nowrap}
+.tbl tbody tr:hover td{background:#fafbfd}
+.tbl .path{font:12.5px/1.45 var(--mono);word-break:break-all;color:var(--ink2)}
+.tbl select{padding:4px 8px;font-size:13px;width:auto}
+.scroll{overflow-x:auto}
+.mini{display:flex;height:6px;border-radius:3px;overflow:hidden;width:120px;background:var(--ln2);gap:1px}
+.mini i{display:block;height:100%}
+
+/* engagements */
+.ecards{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px}
+.ecard{display:block;color:inherit;text-decoration:none!important;transition:border-color .12s,transform .12s,box-shadow .12s}
+.ecard:hover{border-color:var(--acc3);box-shadow:0 2px 4px rgba(13,27,46,.05),0 10px 28px rgba(13,27,46,.07)}
+.ecard h3{font-size:17px;margin:12px 0 2px}
+.ecard .meta{color:var(--mut);font-size:13px}
+.ecard .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px;padding-top:16px;border-top:1px solid var(--ln2)}
+.ecard .stats b{display:block;font-size:17px;font-weight:600}.ecard .stats span{font-size:12px;color:var(--mut)}
+.empty{text-align:center;padding:70px 20px}
+.empty h2{margin:18px 0 6px;font-size:22px}.empty p{color:var(--mut);max-width:520px;margin:0 auto 22px}
+.feature{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px;text-align:left}
+.feature .card b{display:block;margin:10px 0 4px}.feature .card p{margin:0;color:var(--mut);font-size:13px}
+.ico{width:34px;height:34px;border-radius:9px;background:var(--acc2);color:var(--acc);display:grid;place-items:center}
+.ico svg{width:18px;height:18px}
+
+/* wizard */
+.wiz{display:grid;grid-template-columns:230px minmax(0,1fr);gap:28px;align-items:start}
+.wsteps{position:sticky;top:20px}
+.wsteps div{display:flex;gap:12px;align-items:center;padding:10px 0;color:var(--mut);font-weight:550}
+.wsteps div i{width:26px;height:26px;border-radius:50%;border:1.5px solid var(--ln);display:grid;place-items:center;font-style:normal;font-size:12px;background:#fff}
+.wsteps div.on{color:var(--ink)}.wsteps div.on i{border-color:var(--acc);color:var(--acc);box-shadow:0 0 0 4px var(--acc2)}
+.wsteps div.done i{background:var(--acc);border-color:var(--acc);color:#fff}
+.presets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.preset{border:1.5px solid var(--ln);border-radius:10px;padding:16px 18px;cursor:pointer;background:#fff;text-align:left;transition:border-color .12s,box-shadow .12s}
+.preset:hover{border-color:var(--acc3)}
+.preset.on{border-color:var(--acc);box-shadow:0 0 0 3px var(--acc2)}
+.preset b{display:block;font-size:14.5px}.preset span{display:block;color:var(--mut);font-size:12.5px;margin-top:4px}
+.preset em{display:block;font-style:normal;color:var(--acc);font-size:12px;margin-top:8px;font-weight:600}
+.srcrow{display:flex;gap:10px;align-items:center;padding:12px 14px;border:1px solid var(--ln);border-radius:9px;margin-bottom:8px;background:#fff}
+.srcrow .path{font:13px var(--mono);flex:1;word-break:break-all}
+.srcrow small{color:var(--mut)}
+.wnav{display:flex;justify-content:space-between;margin-top:24px;padding-top:18px;border-top:1px solid var(--ln)}
+.inrow{display:flex;gap:8px}
+.inrow input{flex:1}
+
+/* questions */
+.q{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center;padding:18px 22px;border-bottom:1px solid var(--ln2)}
+.q:last-child{border-bottom:0}
+.q h4{margin:6px 0 3px;font-size:14.5px;font-weight:600;word-break:break-word}
+.q p{margin:0;color:var(--mut);font-size:13px}
+.q .ex{font:12px/1.5 var(--mono);color:var(--ink2);margin-top:8px;word-break:break-all}
+.q .ex div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.q.answered{background:#fcfdfe}
+.kind{font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--acc)}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--ln);margin-bottom:18px}
+.tabs button{border:0;background:none;padding:10px 14px;cursor:pointer;font-weight:600;color:var(--mut);border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button.on{color:var(--ink);border-bottom-color:var(--acc)}
+
+/* rules */
+.rule{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:14px;padding:13px 4px;border-bottom:1px solid var(--ln2);align-items:start}
+.rule:last-child{border-bottom:0}
+.rule code{font:600 12px var(--mono);background:var(--ln2);border-radius:6px;padding:3px 7px;text-align:center}
+.rule b{font-weight:600}.rule .cond{color:var(--mut);font-size:12.5px;margin-top:3px;font-family:var(--mono);word-break:break-word}
+.explain{margin-top:14px;border-radius:10px;border:1px solid var(--ln);padding:16px 18px;background:var(--ln2)}
+.explain .big2{font-size:18px;font-weight:650}
+
+/* deliverables */
+.files a.frow{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 6px;border-bottom:1px solid var(--ln2);color:inherit;text-decoration:none}
+.files a.frow:hover{background:#fafbfd}
+.files .fi{width:36px;height:36px;border-radius:8px;background:var(--ln2);display:grid;place-items:center;font:700 10px var(--mono);color:var(--ink2)}
+.files b{display:block;font-weight:600}.files span{color:var(--mut);font-size:12.5px}
+.hash{font:12.5px/1.5 var(--mono);background:var(--navy);color:#cfe0f7;border-radius:8px;padding:12px 14px;word-break:break-all}
+.owneronly{color:var(--tp);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(11,23,41,.45);display:grid;place-items:center;z-index:50;padding:20px}
+.modal .card{width:min(620px,100%);max-height:80vh;display:flex;flex-direction:column}
+.modal .list{overflow:auto;border:1px solid var(--ln);border-radius:8px;margin:12px 0;flex:1;min-height:200px}
+.modal .list button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--ln2);background:#fff;padding:9px 12px;cursor:pointer}
+.modal .list button:hover{background:var(--acc2)}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 18px;border-radius:9px;box-shadow:0 8px 30px rgba(0,0,0,.2);z-index:60;font-weight:500}
+.muted{color:var(--mut)}.small{font-size:12.5px}.right{text-align:right}.nowrap{white-space:nowrap}
+.mobilebar{display:none}
+
+@media(max-width:1100px){.hero,.g21,.g12{grid-template-columns:1fr}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.feature{grid-template-columns:1fr}}
+@media(max-width:820px){
+  .app{grid-template-columns:1fr}
+  .side{min-height:0}
+  .side .nav,.sidefoot{display:none}.side.open .nav{display:block}
+  .brand{display:flex;justify-content:space-between;align-items:center;padding:16px 18px}.brand small{display:none}
+  .mobilebar{display:block;background:none;border:1px solid var(--navy3);color:#fff;border-radius:7px;padding:5px 10px}
+  .top{padding:22px 18px 16px}.page{padding:0 18px 40px}
+  .g2,.g3,.legend,.presets,.wiz{grid-template-columns:1fr}.g4{grid-template-columns:1fr 1fr;gap:12px}
+  .tile b{font-size:21px}.kv b{font-size:16px}
+  .step b{font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .steps{grid-template-columns:repeat(5,minmax(0,1fr))}.step span{display:none}
+  .pct{font-size:60px}.wsteps{display:none}.q{grid-template-columns:1fr}
+  .card{padding:18px}
+}
+
+.demo{background:#e9f2fd;color:#0b3f80;font-size:13px;padding:9px 40px;border-bottom:1px solid #cfe2fb}
+.demo b{font-weight:650}
+@media(max-width:820px){.demo{padding:9px 18px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side" id="side">
+    <div class="brand"><div><img src="data:image/png;base64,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" alt="Acquiry"><small>Archive</small></div>
+      <button class="mobilebar" id="menu" aria-label="Menu">Menu</button></div>
+    <nav class="nav" id="nav"></nav>
+    <div class="sidefoot"><b><i></i>Web demo</b>In use it runs on the client's own computer, read-only. Nothing is uploaded.<div id="ver" style="margin-top:6px"></div></div>
+  </aside>
+  <main class="main"><div class="demo"><b>Web demo with fictional archives.</b> Riverbend's run is simulated at 60× speed; Harbourline and Northbank are real runs of the app on test data.</div><div id="main"><div class="page" style="padding-top:40px"><p class="muted">Loading the demo…</p></div></div></main>
+</div>
+<script>
+{
+// ---------------------------------------------------------------- web demo backend (stands in for the local app's API)
+let CUR = "#/e/riverbend-consulting/overview";
+let DATA = null;
+const SIMS = {};
+function go(h) { CUR = h; route(); }
+async function boot() {
+  try {
+    const r = await fetch("data.json");
+    DATA = await r.json();
+  } catch (ex) {
+    $("#main").innerHTML = `<div class="page" style="padding-top:40px"><div class="err">Could not load the demo data: ${esc(ex.message)}</div></div>`;
+    return;
+  }
+  addRunningDemo();
+  route();
+}
+const clone = o => JSON.parse(JSON.stringify(o));
+const now = () => Date.now() / 1000;
+
+// A third engagement shown mid-run. Its progress is simulated in the browser and sped up 60x.
+function addRunningDemo() {
+  const base = DATA.e["northbank-structures"];
+  const id = "riverbend-consulting";
+  const cfg = clone(base.cfg.cfg);
+  Object.assign(cfg, {id, client: "Riverbend Consulting Engineers", created: "2026-12-12 09:10",
+    owner: {names: ["Riverbend Consulting Engineers Pty Ltd"], tokens: ["RCE"]},
+    sources: [{alias: "server", path: "\\\\RCE-NAS\\Projects"}, {alias: "archive", path: "E:\\Archive 2008-2015"}]});
+  cfg.options.threads = 4;
+  DATA.e[id] = {cfg: {cfg, card: {}, rules_name: base.cfg.rules_name}, status: {}, summary: {}, questions: [], projects: [],
+    rules: base.rules, deliverables: {files: [], manifest: null, package: cfg.package, copy_to: ""}, rows: []};
+  DATA.engagements.unshift({id, client: cfg.client, preset: cfg.preset, created: cfg.created, sources: cfg.sources,
+    state: "running", running: true, progress: 0.38, piles: null, gross: null, open_questions: 0, manifest: null});
+  startSim(id, {files: 1212480, bytes: 1.62e12, aside: 412300, todo: 785934, todoBytes: 1.08e12, from: 0.42, speed: 41});
+}
+function startSim(id, t) {
+  const startedReal = now();
+  SIMS[id] = {t, startedReal, log: [], lastLog: 0, stopped: false};
+}
+const SPEEDUP = 60;
+function simStatus(id) {
+  const sim = SIMS[id], t = sim.t;
+  const el = (now() - sim.startedReal) * SPEEDUP;             // simulated seconds since this page opened
+  const rate = t.speed * 1e6;
+  let done = t.todoBytes * t.from + el * rate;
+  if (done >= t.todoBytes * 0.995) { sim.startedReal = now(); done = t.todoBytes * t.from; sim.log = []; }
+  const frac = done / t.todoBytes;
+  const doneFiles = Math.floor(t.todo * frac);
+  const runFor = 3.4 * 3600 + el;
+  const fake = (k) => 1 + 0.08 * Math.sin(k / 3) + 0.05 * Math.sin(k * 1.7);
+  const k = Math.floor(el / 10);
+  const speed = Array.from({length: 48}, (_, i) => +(t.speed * fake(k - 47 + i)).toFixed(1));
+  const wall = Date.parse("2026-12-14T15:00:00+11:00") / 1000 + el;
+  while (sim.lastLog <= el) {
+    const f = Math.min(1, (t.todoBytes * t.from + sim.lastLog * rate) / t.todoBytes);
+    const left = (t.todoBytes * (1 - f)) / rate;
+    const d = new Date((Date.parse("2026-12-14T15:00:00+11:00") / 1000 + sim.lastLog) * 1000);
+    const ts = d.toLocaleString("sv-SE", {timeZone: "Australia/Sydney"}).replace("T", " ");
+    sim.log.push(`${ts}    ${fmtN(Math.floor(t.todo * f))}/${fmtN(t.todo)} files, ${(t.todoBytes * f / 1e9).toFixed(1)}/${(t.todoBytes / 1e9).toFixed(1)} GB, ${t.speed} MB/s, about ${(left / 3600).toFixed(1)} h left`);
+    sim.lastLog += 30;
+  }
+  sim.log = sim.log.slice(-14);
+  const folders = ["Drawings/Structural", "Computations", "Design Files/Strand7", "Site Inspections", "Drawings/Structural/Superseded"];
+  const job = 14000 + (doneFiles * 7) % 11000;
+  return {job: "run", phase: "fingerprint", state: sim.stopped ? "stopped" : "running", running: !sim.stopped,
+    started: wall - runFor, updated: wall, message: "Reading every file once to fingerprint it",
+    progress: 0.04 / 0.94 + 0.86 / 0.94 * frac,
+    list: {files: t.files, bytes: t.bytes, where: "finished listing"},
+    hash: {done: doneFiles, total: t.todo, done_bytes: done, total_bytes: t.todoBytes, errors: 0, threads: 4,
+      skipped_done: t.aside, eta_s: Math.round(t.todoBytes * (1 - frac) / rate),
+      where: `server: ${String(job).padStart(5, "0")} - Project/${folders[doneFiles % folders.length]}/${job}-S${100 + doneFiles % 40} Rev ${"ABC"[doneFiles % 3]}.pdf`},
+    copy: {done: 0, total: 0, done_bytes: 0, total_bytes: 0, failed: 0, dest: ""}, sort: {progress: 0},
+    rate_mb_s: +(t.speed * fake(k)).toFixed(1), speed, warnings: [],
+    log: ["2026-12-14 11:36:02  Acquiry Archive 1.0.0; engagement riverbend-consulting; rules structural-1.0; 2 source(s); mode fast; 4 reading threads",
+      `2026-12-14 12:02:41  listed ${fmtN(t.files)} files, ${(t.bytes / 1e9).toFixed(1)} GB`,
+      `2026-12-14 12:03:30  set aside ${fmtN(t.aside)} files already excluded by folder or name: not read, they cannot be licensed whatever they contain`,
+      ...sim.log.slice(-9)],
+    sources: DATA.e[id].cfg.cfg.sources,
+    disk: {work: {path: "C:\\Acquiry Archive\\engagements\\riverbend-consulting\\work", free: 1.42e12, total: 1.99e12}}};
+}
+
+const DEMO_NOTE = "This is the web demo. In use, this runs in the app on the client's own computer.";
+async function api(path, opts = {}) {
+  await new Promise(r => setTimeout(r, 60));
+  const method = opts.method || (opts.body !== undefined ? "POST" : "GET");
+  const body = opts.body || {};
+  const [p, qs] = path.split("?");
+  const q = new URLSearchParams(qs || "");
+  const parts = p.replace(/^\/api\//, "").split("/").filter(Boolean);
+  if (parts[0] === "app") return DATA.app;
+  if (parts[0] === "engagements") {
+    if (method === "POST") return createDemo(body);
+    return DATA.engagements.map(c => {
+      if (SIMS[c.id]) { const s = simStatus(c.id); c.progress = s.progress; c.running = s.running; c.state = s.state; }
+      const e = DATA.e[c.id];
+      if (e?.questions?.length) c.open_questions = e.questions.filter(x => !x.answer).length;
+      return c;
+    });
+  }
+  if (parts[0] === "check-path") {
+    return {path: body.path, exists: true, readable: true, entries: 36, sample: ["21034 - Harbour View Apartments/"], free: 2.1e12, total: 4e12};
+  }
+  if (parts[0] === "browse") return browseDemo(q.get("path") || "");
+  if (parts[0] !== "e") throw new Error("not found");
+  const id = parts[1], what = parts[2] || "", e = DATA.e[id];
+  if (!e) throw new Error("no such engagement");
+  const card = DATA.engagements.find(c => c.id === id);
+  if (what === "") {
+    if (method === "PUT") { mergeCfg(e.cfg.cfg, body); return {cfg: e.cfg.cfg}; }
+    const qn = (e.questions || []).filter(x => !x.answer).length;
+    return {cfg: e.cfg.cfg, card: {...card, open_questions: qn}, rules_name: e.cfg.rules_name};
+  }
+  if (what === "status") return SIMS[id] ? simStatus(id) : {...e.status, running: false};
+  if (what === "summary") return e.summary || {};
+  if (what === "questions") return e.questions || [];
+  if (what === "projects") return e.projects || [];
+  if (what === "rules") {
+    if (method === "PUT") return {ok: true, version: e.rules.version, rules: e.rules.rules};
+    return e.rules;
+  }
+  if (what === "deliverables") return e.deliverables;
+  if (what === "answers") {
+    const x = e.questions.find(y => y.id === body.id);
+    if (x) x.answer = body.clear ? null : body.answer;
+    return {answered: e.questions.filter(y => y.answer).length};
+  }
+  if (what === "project") {
+    const x = e.projects.find(y => y.project === body.project);
+    if (x) x.override = body.answer || null;
+    return {ok: true};
+  }
+  if (what === "files") return filesDemo(e, q);
+  if (what === "explain") return explainDemo(e, body.path || "");
+  if (what === "stop") { if (SIMS[id]) SIMS[id].stopped = true; return {stopped: true}; }
+  if (what === "start") {
+    if (SIMS[id]) { SIMS[id].stopped = false; return {pid: 1}; }
+    if (card.state === "not started") {
+      startSim(id, {files: 284133, bytes: 4.1e11, aside: 96210, todo: 183900, todoBytes: 3.2e11, from: 0.01, speed: 38});
+      card.state = "running";
+      return {pid: 1};
+    }
+    throw new Error(DEMO_NOTE);
+  }
+  throw new Error("not found");
+}
+function mergeCfg(c, b) {
+  if (b.client) c.client = b.client;
+  if (b.owner) c.owner = b.owner;
+  if (b.sources) c.sources = b.sources.map((s, i) => ({alias: "source" + (i + 1), path: s.path}));
+  if (b.options) Object.assign(c.options, b.options);
+  if (b.package) {
+    const p = {...b.package};
+    for (const k of ["exclude_ext", "exclude_codes"]) if (typeof p[k] === "string") p[k] = p[k].split(/[,\s]+/).filter(Boolean);
+    Object.assign(c.package, p);
+  }
+}
+function createDemo(b) {
+  const base = clone(DATA.e["northbank-structures"]);
+  let id = b.client.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "engagement";
+  while (DATA.e[id]) id += "-2";
+  const cfg = base.cfg.cfg;
+  Object.assign(cfg, {id, client: b.client, preset: b.preset, created: new Date().toLocaleString("sv-SE").slice(0, 16),
+    owner: {names: b.owner_names, tokens: b.owner_tokens}, sources: b.sources.map((s, i) => ({alias: "source" + (i + 1), path: s.path}))});
+  Object.assign(cfg.options, b.options || {});
+  DATA.e[id] = {cfg: {cfg, card: {}, rules_name: base.cfg.rules_name}, status: {}, summary: {}, questions: [], projects: [],
+    rules: base.rules, deliverables: {files: [], manifest: null, package: cfg.package, copy_to: ""}, rows: []};
+  const card = {id, client: b.client, preset: b.preset, created: cfg.created, sources: cfg.sources, state: "not started",
+    running: false, progress: 0, piles: null, gross: null, open_questions: 0, manifest: null};
+  DATA.engagements.unshift(card);
+  if (b.start) {
+    startSim(id, {files: 284133, bytes: 4.1e11, aside: 96210, todo: 183900, todoBytes: 3.2e11, from: 0.01, speed: 38});
+    card.state = "running";
+  }
+  return card;
+}
+function browseDemo(path) {
+  const tree = {"": ["C:\\", "D:\\", "E:\\", "\\\\SERVER\\Projects"], "C:\\": ["Users", "Acquiry Archive"], "D:\\": ["Projects", "Archive"],
+    "E:\\": ["Archive 2008-2015"], "\\\\SERVER\\Projects": ["Current", "Completed"], "D:\\Projects": ["2019", "2020", "2021", "2022"]};
+  const kids = tree[path] || [];
+  const join = (a, b) => (a.endsWith("\\") ? a + b : a + "\\" + b);
+  return {path, parent: path ? (path.includes("\\", 3) && !path.endsWith("\\") ? path.slice(0, path.lastIndexOf("\\")) || "" : "") : null,
+    dirs: kids.map(k => ({name: k, path: path ? join(path, k) : k}))};
+}
+const COLS = ["pile", "code", "reason", "project", "category", "format", "bytes", "copies", "root", "path", "firms"];
+function filesDemo(e, q) {
+  const s = (q.get("q") || "").toLowerCase(), pile = q.get("pile"), code = q.get("code");
+  if (!e.rows.length) throw new Error("not sorted yet");
+  const hit = e.rows.filter(r => (!pile || r[0] === pile) && (!code || r[1] === code) &&
+    (!s || r[9].toLowerCase().includes(s) || (r[10] || "").toLowerCase().includes(s)));
+  hit.sort((a, b) => b[6] - a[6]);
+  return {total: hit.length, bytes: hit.reduce((a, r) => a + r[6], 0),
+    rows: hit.slice(0, 100).map(r => Object.fromEntries(COLS.map((c, i) => [c, r[i]])))};
+}
+function explainDemo(e, path) {
+  const p = path.replace(/\\/g, "/").replace(/^\//, "").toLowerCase();
+  if (!p) throw new Error("enter a path");
+  const r = e.rows.find(x => x[9].toLowerCase() === p) || e.rows.find(x => x[9].toLowerCase().endsWith(p));
+  if (!r) return {label: "Not in this demo archive", reason: "In the app, any path can be tested, including files that were never read. " +
+    "Try one from Review › Find files.", project: "–", category: "–"};
+  return {known: true, pile: r[0], label: LABEL[r[0]], code: r[1], reason: r[2], project: r[3], category: r[4], tags: [],
+    facts: {firms: r[10] || "", owner_hits: r[0] === "INCLUDE" ? 1 : 0, read: true}};
+}
+function openFile(href) {
+  const u = new URL(href, "https://x/");
+  const id = u.pathname.split("/")[3], name = u.searchParams.get("name");
+  if (!["buyer_profile.html", "owner_report.html"].includes(name)) { toast("Files download from the installed app."); return; }
+  const m = document.createElement("div");
+  m.className = "modal";
+  m.innerHTML = `<div class="card" style="width:min(1100px,100%);max-height:92vh;padding:14px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+    <b>${name === "buyer_profile.html" ? "Buyer data profile" : "Owner report"}</b><button class="btn sm" id="mclose">Close</button></div>
+    <iframe src="reports/${id}-${name}" title="Report" style="border:1px solid var(--ln);border-radius:8px;width:100%;height:78vh;background:#fff"></iframe></div>`;
+  document.body.appendChild(m);
+  m.onclick = ev => { if (ev.target === m || ev.target.id === "mclose") m.remove(); };
+}
+
+/* Acquiry Archive - the interface. Plain JavaScript, no outside libraries, talks only to this computer. */
+"use strict";
+
+// ---------------------------------------------------------------- helpers
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const fmtN = n => n == null ? "–" : Number(n).toLocaleString("en-AU");
+const fmtB = b => {
+  if (b == null) return "–";
+  for (const [u, v] of [["TB", 1e12], ["GB", 1e9], ["MB", 1e6]]) if (b >= v) return (b / v).toFixed(b / v >= 100 ? 0 : 1) + " " + u;
+  return Math.round(b / 1e3) + " KB";
+};
+const dur = s => {
+  if (s == null) return "–";
+  s = Math.max(0, Math.round(s));
+  const d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60);
+  return d ? `${d}d ${h}h` : h ? `${h}h ${String(m).padStart(2, "0")}m` : m ? `${m}m` : `${s}s`;
+};
+const clock = t => new Date(t * 1000).toLocaleString("en-AU", {weekday: "short", hour: "numeric", minute: "2-digit"});
+const PILES = ["INCLUDE", "REVIEW", "THIRD_PARTY", "HELD", "NOT_FOR_SALE", "UNREADABLE"];
+const LABEL = {INCLUDE: "Include", REVIEW: "Review", THIRD_PARTY: "Third-party", HELD: "Held", NOT_FOR_SALE: "Not for sale", UNREADABLE: "Unreadable"};
+const PILE_TEXT = {
+  INCLUDE: "the owner's work: licensable", REVIEW: "a real doubt for the owner", THIRD_PARTY: "another party's work",
+  HELD: "sensitive: needs clearance", NOT_FOR_SALE: "business records, backups, junk", UNREADABLE: "could not be read"
+};
+
+/*DEMO_API*/
+function toast(msg) {
+  const t = document.createElement("div");
+  t.className = "toast";
+  t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 3200);
+}
+const I = {
+  grid: '<path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/>',
+  pulse: '<path d="M3 12h4l3-8 4 16 3-8h4"/>',
+  help: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/>',
+  layers: '<path d="m12 3 9 5-9 5-9-5 9-5z"/><path d="m3 13 9 5 9-5"/>',
+  sliders: '<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>',
+  box: '<path d="M21 8 12 3 3 8v8l9 5 9-5V8z"/><path d="m3 8 9 5 9-5M12 13v8"/>',
+  gear: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>', back: '<path d="M15 18l-6-6 6-6"/>',
+  play: '<path d="M7 4v16l13-8z"/>', stop: '<rect x="6" y="6" width="12" height="12" rx="1"/>',
+  folder: '<path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+  shield: '<path d="M12 3 4 6v6c0 5 3.4 8.3 8 9 4.6-.7 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/>',
+  finger: '<path d="M12 11v4M8 8a5 5 0 0 1 8 0M6 12a6 6 0 0 1 .4-2M18 12c0 3-1 5-2 7M9 13c0 3-1 5-2 6M15 13a3 3 0 0 0-6 0"/>',
+  check: '<path d="m5 12 5 5 9-10"/>', file: '<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/>',
+  refresh: '<path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/>', copy: '<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/>',
+};
+const ico = n => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${I[n]}</svg>`;
+
+// ---------------------------------------------------------------- app state + router
+const S = {app: null, timers: [], eng: null};
+function clearTimers() { S.timers.forEach(clearInterval); S.timers = []; }
+function every(ms, fn) { fn(); S.timers.push(setInterval(fn, ms)); }
+const main = () => $("#main");
+
+async function route() {
+  clearTimers();
+  $("#side").classList.remove("open");
+  const h = CUR.replace(/^#\/?/, "").split("/");
+  try {
+    if (!S.app) {
+      S.app = await api("/api/app");
+      $("#ver").textContent = `${S.app.name} ${S.app.version}`;
+    }
+    if (h[0] === "new") return await pageWizard();
+    if (h[0] === "e" && h[1]) {
+      const e = await api(`/api/e/${h[1]}`);
+      S.eng = e;
+      nav(e, h[2] || "overview");
+      const p = {overview: pageOverview, questions: pageQuestions, review: pageReview, rules: pageRules,
+                 deliverables: pageDeliverables, settings: pageSettings}[h[2] || "overview"] || pageOverview;
+      return await p(e);
+    }
+    S.eng = null;
+    nav(null);
+    await pageEngagements();
+  } catch (ex) {
+    main().innerHTML = `<div class="top"><div><h1>Something went wrong</h1></div></div><div class="page"><div class="err">${esc(ex.message)}</div>
+      <a class="btn" href="#/">Back to engagements</a></div>`;
+  }
+}
+document.addEventListener("click", ev => {
+  const a = ev.target.closest("a[href]");
+  if (!a) return;
+  const href = a.getAttribute("href");
+  if (href.startsWith("#/")) { ev.preventDefault(); go(href); window.scrollTo(0, 0); }
+  else if (href.includes("/download?")) { ev.preventDefault(); openFile(href); }
+});
+$("#menu").addEventListener("click", () => $("#side").classList.toggle("open"));
+
+function nav(e, tab) {
+  if (!e) {
+    $("#nav").innerHTML = `<div class="grp">Workspace</div><a href="#/" class="on">${ico("grid")}Engagements</a>
+      <a href="#/new">${ico("plus")}New engagement</a>`;
+    return;
+  }
+  const id = e.cfg.id, q = e.card.open_questions;
+  const t = (k, label, icon, badge) => `<a href="#/e/${id}/${k}" class="${tab === k ? "on" : ""}">${ico(icon)}${label}${badge ? `<span class="badge">${badge}</span>` : ""}</a>`;
+  $("#nav").innerHTML = `<a href="#/">${ico("back")}All engagements</a>
+    <div class="grp">Engagement</div><div class="client">${esc(e.cfg.client)}<small>${esc(presetName(e.cfg.preset))}</small></div>
+    ${t("overview", "Overview", "pulse")}${t("questions", "Questions", "help", q || "")}${t("review", "Review", "layers")}
+    ${t("rules", "Rules", "sliders")}${t("deliverables", "Deliverables", "box")}${t("settings", "Settings", "gear")}`;
+}
+const presetName = id => (S.app?.presets.find(p => p.id === id) || {}).name || id;
+
+function header(title, sub, actions = "", crumb = "") {
+  return `<div class="top"><div>${crumb ? `<div class="crumb">${crumb}</div>` : ""}<h1>${esc(title)}</h1>${sub ? `<div class="sub">${sub}</div>` : ""}</div>
+    <div class="actions">${actions}</div></div>`;
+}
+function statePill(st) {
+  const s = st || "not started";
+  return `<span class="pill ${esc(s)}"><i></i>${esc(s[0].toUpperCase() + s.slice(1))}</span>`;
+}
+function stack(piles) {
+  const tot = PILES.reduce((a, p) => a + (piles?.[p]?.bytes || 0), 0) || 1;
+  return `<div class="stack">${PILES.map(p => `<i class="c-${p}" style="width:${(piles?.[p]?.bytes || 0) / tot * 100}%" title="${LABEL[p]}"></i>`).join("")}</div>`;
+}
+function legend(piles) {
+  return `<div class="legend">${PILES.map(p => `<div><s class="c-${p}"></s><div><b>${LABEL[p]} · ${fmtB(piles?.[p]?.bytes || 0)}</b>
+    <span>${fmtN(piles?.[p]?.files || 0)} files · ${PILE_TEXT[p]}</span></div></div>`).join("")}</div>`;
+}
+
+// ---------------------------------------------------------------- engagements
+async function pageEngagements() {
+  const list = await api("/api/engagements");
+  if (!list.length) {
+    main().innerHTML = header("Engagements", "Every client archive you are preparing, in one place.") + `<div class="page"><div class="card empty">
+      <div class="ico" style="margin:0 auto;width:48px;height:48px;border-radius:12px">${ico("box")}</div>
+      <h2>Turn an archive into a licensable dataset</h2>
+      <p>Point the app at a company's project archive. It reads every file once, read-only, separates the company's own work
+      from everything else, asks the owner the few questions that matter, and builds a fingerprinted package a buyer can verify.</p>
+      <a class="btn pri" href="#/new">${ico("plus")}New engagement</a>
+      <div class="feature">
+        <div class="card"><div class="ico">${ico("shield")}</div><b>Read-only, offline</b><p>Nothing on the source is changed, moved or uploaded. Runs on this computer only.</p></div>
+        <div class="card"><div class="ico">${ico("finger")}</div><b>Every file fingerprinted</b><p>SHA-256 for every file. Copies counted once. Every outcome has a rule and a reason.</p></div>
+        <div class="card"><div class="ico">${ico("check")}</div><b>Owner-approved package</b><p>Grey areas become plain questions. The package is frozen with its own fingerprint.</p></div>
+      </div></div></div>`;
+    return;
+  }
+  main().innerHTML = header("Engagements", `${list.length} client archive${list.length > 1 ? "s" : ""}`,
+    `<a class="btn pri" href="#/new">${ico("plus")}New engagement</a>`) + `<div class="page"><div class="ecards">${list.map(c => {
+    const inc = c.piles?.INCLUDE;
+    const st = c.running ? "running" : c.state;
+    return `<a class="card ecard" href="#/e/${c.id}/overview">
+      <div style="display:flex;justify-content:space-between;align-items:center">${statePill(st)}<span class="tag">${esc(presetName(c.preset))}</span></div>
+      <h3>${esc(c.client)}</h3><div class="meta">${c.sources.map(s => esc(s.path)).join(" · ")}</div>
+      ${c.running || (c.progress > 0 && c.progress < 1) ? `<div class="bar" style="margin:16px 0 0"><i style="width:${(c.progress || 0) * 100}%"></i></div>` : ""}
+      ${c.piles ? `<div style="margin-top:16px">${stack(c.piles)}</div>` : ""}
+      <div class="stats"><div><b>${c.gross ? fmtB(c.gross.bytes) : "–"}</b><span>found</span></div>
+        <div><b>${inc ? fmtB(inc.bytes) : "–"}</b><span>licensable</span></div>
+        <div><b>${c.manifest ? fmtN(c.manifest.files) : c.open_questions ? c.open_questions : "–"}</b><span>${c.manifest ? "files packaged" : "open questions"}</span></div></div>
+    </a>`;
+  }).join("")}</div></div>`;
+}
+
+// ---------------------------------------------------------------- new engagement wizard
+const W = {step: 0, client: "", names: "", tokens: "", preset: "structural", sources: [], mode: "fast", threads: 4, snapshot_dir: "", start: true};
+const WSTEPS = ["Client", "Industry", "Archive", "Options", "Review"];
+async function pageWizard() {
+  nav(null);
+  $$("#nav a")[1]?.classList.add("on");
+  $$("#nav a")[0]?.classList.remove("on");
+  const body = [wClient, wIndustry, wSources, wOptions, wReview][W.step]();
+  main().innerHTML = header("New engagement", "Five short steps. Nothing is read until you start.", "", `<a href="#/">Engagements</a> / New`) +
+    `<div class="page"><div class="wiz"><div class="wsteps">${WSTEPS.map((s, i) => `<div class="${i === W.step ? "on" : i < W.step ? "done" : ""}"><i>${i < W.step ? "✓" : i + 1}</i>${s}</div>`).join("")}</div>
+    <div class="card">${body}<div id="werr"></div><div class="wnav"><button class="btn" id="wback" ${W.step ? "" : "disabled"}>Back</button>
+    <button class="btn pri" id="wnext">${W.step === 4 ? (W.start ? "Create and start" : "Create engagement") : "Continue"}</button></div></div></div></div>`;
+  $("#wback").onclick = () => { wSave(); W.step--; pageWizard(); };
+  $("#wnext").onclick = async () => {
+    wSave();
+    const err = wCheck();
+    if (err) { $("#werr").innerHTML = `<div class="err">${esc(err)}</div>`; return; }
+    if (W.step < 4) { W.step++; return pageWizard(); }
+    $("#wnext").disabled = true;
+    try {
+      const split = s => s.split(/[\n,]+/).map(x => x.trim()).filter(Boolean);
+      const c = await api("/api/engagements", {body: {client: W.client, owner_names: split(W.names), owner_tokens: split(W.tokens),
+        preset: W.preset, sources: W.sources.map(s => ({path: s.path})), start: W.start,
+        options: {mode: W.mode, threads: +W.threads, snapshot_dir: W.snapshot_dir}}});
+      Object.assign(W, {step: 0, client: "", names: "", tokens: "", sources: [], snapshot_dir: ""});
+      go(`#/e/${c.id}/overview`);
+    } catch (ex) { $("#werr").innerHTML = `<div class="err">${esc(ex.message)}</div>`; $("#wnext").disabled = false; }
+  };
+  wBind();
+}
+function wClient() {
+  return `<h3>Who owns the archive?</h3><p class="hint">Used to recognise the owner's own work inside documents and file names.</p>
+  <label class="f"><span>Client</span><input type="text" id="w_client" value="${esc(W.client)}" placeholder="Northbank Structures"></label>
+  <label class="f"><span>Legal and trading names</span><textarea id="w_names" rows="3" placeholder="Northbank Structures Pty Ltd&#10;Northbank Consulting Engineers">${esc(W.names)}</textarea>
+  <em>One per line, including former names. Found in title blocks, letterheads and document properties.</em></label>
+  <label class="f"><span>Short names and abbreviations</span><input type="text" id="w_tokens" value="${esc(W.tokens)}" placeholder="NBS">
+  <em>Comma-separated. Used in file and folder names (for example “NBS” in “NBS drawings”).</em></label>`;
+}
+function wIndustry() {
+  return `<h3>What kind of firm?</h3><p class="hint">Each preset knows the industry's file types, numbering and folder habits. Every rule can be edited later.</p>
+  <div class="presets">${S.app.presets.map(p => `<button class="preset ${p.id === W.preset ? "on" : ""}" data-p="${p.id}"><b>${esc(p.name)}</b>
+  <span>${esc(p.description)}</span><em>${p.rules} rules · ${p.categories.length} file categories</em></button>`).join("")}</div>`;
+}
+function wSources() {
+  return `<h3>Where is the archive?</h3><p class="hint">Add each top-level folder: a server share, a NAS, an external drive. They are only ever read.</p>
+  <div id="srclist">${W.sources.map((s, i) => `<div class="srcrow">${ico("folder")}<div class="path">${esc(s.path)}<br><small>${s.ok ? `${fmtN(s.entries)} items at the top${s.total ? " · " + fmtB(s.total - s.free) + " used on this drive" : ""}` : esc(s.error || "not checked")}</small></div>
+    <button class="btn sm ghost" data-rm="${i}">Remove</button></div>`).join("") || `<p class="muted small">No folders yet.</p>`}</div>
+  <div class="inrow mt"><input type="text" id="w_path" placeholder="D:\\Projects   or   \\\\SERVER\\Projects"><button class="btn" id="w_browse">${ico("folder")}Browse</button><button class="btn pri" id="w_add">Add</button></div>`;
+}
+function wOptions() {
+  return `<h3>How should it read?</h3><p class="hint">Sensible defaults. All of these can be changed later.</p>
+  <label class="check"><input type="radio" name="w_mode" value="fast" ${W.mode === "fast" ? "checked" : ""}><span><b>Fast (recommended)</b>
+  <small>Files already excluded by folder or name (received folders, other firms' numbering, backups) are set aside without reading. Anything that could be licensed is always read in full.</small></span></label>
+  <label class="check"><input type="radio" name="w_mode" value="thorough" ${W.mode === "thorough" ? "checked" : ""}><span><b>Thorough</b>
+  <small>Read and fingerprint every single file. Slower; gives exact duplicate counts across excluded material too.</small></span></label>
+  <div class="grid g2 mt"><label class="f"><span>Reading threads</span><input type="number" id="w_threads" min="1" max="16" value="${W.threads}">
+  <em>2 for a single USB or local drive, 4–8 for a server or NAS.</em></label>
+  <label class="f"><span>Online progress copy (optional)</span><div class="inrow"><input type="text" id="w_snap" value="${esc(W.snapshot_dir)}" placeholder="e.g. C:\\Users\\me\\OneDrive\\Archive progress"><button class="btn" id="w_snapb">${ico("folder")}</button></div>
+  <em>A small progress page saved here every 5 minutes, for checking from a phone through your own sync.</em></label></div>`;
+}
+function wReview() {
+  return `<h3>Ready</h3><p class="hint">Check the details. Starting lists every file first (names and sizes only), then reads each one once.</p>
+  <table class="tbl"><tbody><tr><td class="muted">Client</td><td><b>${esc(W.client)}</b></td></tr>
+  <tr><td class="muted">Owner names</td><td>${esc(W.names.split(/\n/).filter(Boolean).join(" · ")) || "–"}</td></tr>
+  <tr><td class="muted">Short names</td><td>${esc(W.tokens) || "–"}</td></tr>
+  <tr><td class="muted">Industry</td><td>${esc(presetName(W.preset))}</td></tr>
+  <tr><td class="muted">Archive</td><td>${W.sources.map(s => `<div class="path">${esc(s.path)}</div>`).join("")}</td></tr>
+  <tr><td class="muted">Mode</td><td>${W.mode === "fast" ? "Fast" : "Thorough"} · ${W.threads} threads</td></tr></tbody></table>
+  <label class="check mt"><input type="checkbox" id="w_start" ${W.start ? "checked" : ""}><span><b>Start reading now</b><small>Safe to stop and restart at any time; it carries on where it stopped.</small></span></label>`;
+}
+function wSave() {
+  const v = id => $(id)?.value;
+  if ($("#w_client")) { W.client = v("#w_client"); W.names = v("#w_names"); W.tokens = v("#w_tokens"); }
+  if ($("#w_threads")) { W.threads = v("#w_threads"); W.snapshot_dir = v("#w_snap"); W.mode = $("input[name=w_mode]:checked").value; }
+  if ($("#w_start")) W.start = $("#w_start").checked;
+}
+function wCheck() {
+  if (W.step === 0 && !W.client.trim()) return "Enter the client's name.";
+  if (W.step === 0 && !W.names.trim() && !W.tokens.trim()) return "Add at least one name or short name the owner uses.";
+  if (W.step === 2 && !W.sources.length) return "Add at least one folder to read.";
+  if (W.step === 2 && W.sources.some(s => !s.ok)) return "One of the folders can't be read from this computer. Remove it or fix the path.";
+  return "";
+}
+function wBind() {
+  $$(".preset").forEach(b => b.onclick = () => { W.preset = b.dataset.p; pageWizard(); });
+  $$("[data-rm]").forEach(b => b.onclick = () => { W.sources.splice(+b.dataset.rm, 1); pageWizard(); });
+  const add = async p => {
+    p = (p || "").trim();
+    if (!p) return;
+    try {
+      const r = await api("/api/check-path", {body: {path: p}});
+      W.sources.push({path: r.path, ok: r.exists && r.readable, entries: r.entries, free: r.free, total: r.total,
+        error: !r.exists ? "folder not found on this computer" : r.error});
+    } catch (ex) { W.sources.push({path: p, ok: false, error: ex.message}); }
+    pageWizard();
+  };
+  if ($("#w_add")) {
+    $("#w_add").onclick = () => add($("#w_path").value);
+    $("#w_path").onkeydown = ev => { if (ev.key === "Enter") add($("#w_path").value); };
+    $("#w_browse").onclick = () => browse(add);
+  }
+  if ($("#w_snapb")) $("#w_snapb").onclick = () => { wSave(); browse(p => { W.snapshot_dir = p; pageWizard(); }); };
+}
+
+// folder picker
+async function browse(done, start = "") {
+  const m = document.createElement("div");
+  m.className = "modal";
+  document.body.appendChild(m);
+  const show = async path => {
+    let r;
+    try { r = await api(`/api/browse?path=${encodeURIComponent(path)}`); }
+    catch (ex) { r = {path, parent: "", dirs: [], error: ex.message}; }
+    m.innerHTML = `<div class="card"><h3>Choose a folder</h3><div class="where" style="margin-top:8px">${esc(r.path || "This computer")}</div>
+      ${r.error ? `<div class="err">${esc(r.error)}</div>` : ""}
+      <div class="list">${r.path ? `<button data-p="${esc(r.parent || "")}">↑ Up</button>` : ""}${r.dirs.map(d => `<button data-p="${esc(d.path)}">${esc(d.name)}</button>`).join("") || `<p class="muted small" style="padding:10px">No folders here.</p>`}</div>
+      <div style="display:flex;justify-content:flex-end;gap:10px"><button class="btn" id="bcancel">Cancel</button>
+      <button class="btn pri" id="buse" ${r.path ? "" : "disabled"}>Use this folder</button></div></div>`;
+    $$(".list button", m).forEach(b => b.onclick = () => show(b.dataset.p));
+    $("#bcancel", m).onclick = () => m.remove();
+    $("#buse", m).onclick = () => { m.remove(); done(r.path); };
+  };
+  m.onclick = ev => { if (ev.target === m) m.remove(); };
+  show(start);
+}
+
+// ---------------------------------------------------------------- overview (live)
+async function pageOverview(e) {
+  const id = e.cfg.id;
+  main().innerHTML = header(e.cfg.client, `<span id="pill"></span><span class="tag">${esc(presetName(e.cfg.preset))}</span>
+    <span class="muted small">${e.cfg.sources.map(s => esc(s.path)).join(" · ")}</span>`, `<span id="acts"></span>`) + `<div class="page" id="ov"></div>`;
+  let summary = null, lastState = null;
+  const loadSummary = async () => { summary = await api(`/api/e/${id}/summary`).catch(() => null); if (summary && !summary.piles) summary = null; };
+  await loadSummary();
+  every(2000, async () => {
+    let s;
+    try { s = await api(`/api/e/${id}/status`); } catch { return; }
+    if (lastState && lastState !== s.state && s.state === "finished") { await loadSummary(); S.eng = await api(`/api/e/${id}`); nav(S.eng, "overview"); }
+    lastState = s.state;
+    renderOverview(e, s, summary);
+  });
+}
+function renderOverview(e, s, summary) {
+  const id = e.cfg.id, running = s.running, started = !!s.phase;
+  $("#pill").innerHTML = statePill(running ? (s.state === "waiting" ? "waiting" : "running") : (s.state || "not started"));
+  $("#acts").innerHTML = running
+    ? `<button class="btn" id="stop">${ico("stop")}Stop</button>`
+    : `<button class="btn pri" id="go">${ico("play")}${!started ? "Start reading" : s.state === "finished" && s.job === "run" ? "Run again" : "Start again"}</button>`;
+  if ($("#go")) $("#go").onclick = () => startJob(id, "run");
+  if ($("#stop")) $("#stop").onclick = async () => { await api(`/api/e/${id}/stop`, {body: {}}); toast("Stopped. Start again any time: it carries on."); };
+  const ov = $("#ov");
+  if (!started) {
+    ov.innerHTML = `<div class="card"><div class="grid g21"><div><div class="eyebrow">Ready</div><div class="phase">Nothing has been read yet</div>
+      <p class="muted">Starting lists every file (names and sizes), sets aside what folder and name rules already exclude, then reads and
+      fingerprints the rest, once, read-only. It saves as it goes: stop, restart, or lose power at any time and it carries on.</p>
+      <button class="btn pri mt" data-eid="${id}" data-job="run">${ico("play")}Start reading</button></div>
+      <div>${stepsHtml({phase: "check"}, true)}</div></div></div>`;
+    return;
+  }
+  const h = s.hash || {}, l = s.list || {}, c = s.copy || {};
+  const pct = Math.floor((s.progress || 0) * 100);
+  const isCopy = s.job === "copy";
+  const phaseName = {check: "Checking", list: "Listing files", fingerprint: "Fingerprinting files", sort: "Sorting",
+    package: "Building the package", copy: "Copying and verifying", done: s.job === "copy" ? "Copy finished" : "Finished"}[s.phase] || s.phase;
+  let sub = s.message || "";
+  if (s.phase === "list") sub = `${fmtN(l.files)} files · ${fmtB(l.bytes)} found so far`;
+  if (s.phase === "fingerprint") sub = `${fmtB(h.done_bytes)} of ${fmtB(h.total_bytes)} · ${fmtN(h.done)} of ${fmtN(h.total)} files · ${fmtN(h.skipped_done)} already done or set aside`;
+  if (s.phase === "copy") sub = `${fmtB(c.done_bytes)} of ${fmtB(c.total_bytes)} · ${fmtN(c.done)} of ${fmtN(c.total)} files checked against the manifest`;
+  const eta = isCopy ? c.eta_s : h.eta_s;
+  const sp = s.speed || [];
+  const mx = Math.max(1, ...sp) * 1.35;
+  const pts = sp.map((v, i) => `${(i / Math.max(1, sp.length - 1) * 300).toFixed(1)},${(70 - v / mx * 62).toFixed(1)}`).join(" ");
+  const warn = (s.warnings || []).map(w => `<div class="warn">${esc(w)}</div>`).join("");
+  const inc = summary?.piles?.INCLUDE;
+  const hashPct = h.total_bytes ? Math.floor(h.done_bytes / h.total_bytes * 100) : (s.phase === "check" || s.phase === "list" ? 0 : 100);
+  ov.innerHTML = `${warn}<div class="hero">
+    <div class="card"><div class="eyebrow">${isCopy ? "Copy progress" : "Overall progress"}</div>
+      <div class="pct">${pct}<small>%</small></div><div class="phase">${esc(phaseName)}</div><div class="phasesub">${esc(sub)}</div>
+      <div class="bar"><i style="width:${pct}%"></i></div>${isCopy ? "" : stepsHtml(s)}</div>
+    <div class="card"><div class="eyebrow">Time left</div>
+      <div class="big">${running && eta ? dur(eta) : s.phase === "done" ? "Done" : running ? "Estimating…" : "–"}</div>
+      <div class="muted">${running && eta ? "about " + clock(s.updated + eta) + " · this step" : s.message ? esc(s.message) : ""}</div>
+      <div class="kv"><div><span class="eyebrow">Speed</span><b>${running ? (s.rate_mb_s || 0) + " MB/s" : "–"}</b></div>
+        <div><span class="eyebrow">Running for</span><b>${dur((running ? s.updated : s.updated) - s.started)}</b></div>
+        <div><span class="eyebrow">Unreadable</span><b>${fmtN(h.errors || 0)}</b></div></div>
+      ${sp.length > 1 ? `<svg class="spark" viewBox="0 0 300 74" preserveAspectRatio="none"><polygon points="0,74 ${pts} 300,74" fill="#e9f2fd"/><polyline points="${pts}" fill="none" stroke="#086ad8" stroke-width="1.8" vector-effect="non-scaling-stroke"/></svg><div class="muted small">Reading speed, recent history</div>` : ""}
+    </div></div>
+    ${running && (h.where || c.where) ? `<div class="where mt" title="${esc(isCopy ? c.where : h.where)}">${esc(isCopy ? c.where : h.where)}</div>` : ""}
+    <div class="grid g4 mt">
+      <div class="card tile"><div class="eyebrow">Files found</div><b>${fmtN(l.files || summary?.gross.files)}</b><span>every path, copies included</span></div>
+      <div class="card tile"><div class="eyebrow">Data found</div><b>${fmtB(l.bytes || summary?.gross.bytes)}</b><span>across ${e.cfg.sources.length} source${e.cfg.sources.length > 1 ? "s" : ""}, read-only</span></div>
+      ${summary && !running ? `<div class="card tile"><div class="eyebrow">Fingerprinted</div><b>${fmtN(summary.accounting.read)}</b><span>files read · ${fmtN(summary.accounting.set_aside_unread)} set aside unread</span></div>`
+        : `<div class="card tile"><div class="eyebrow">Fingerprinted</div><b>${hashPct}%</b><span>${fmtN(h.done)} of ${fmtN(h.total)} files this run</span></div>`}
+      <div class="card tile"><div class="eyebrow">Licensable</div><b>${inc ? fmtB(inc.bytes) : "–"}</b><span>${inc ? fmtN(inc.files) + " unique files" : "after sorting"}</span></div>
+    </div>
+    ${summary ? outcomeAndNext(e, summary) : ""}
+    <div class="grid g21 mt"><div class="card"><h3>Activity</h3><p class="hint">The latest lines of the run log.</p>
+      <div class="log">${(s.log || []).slice(-14).map(x => `<div>${esc(x)}</div>`).join("") || `<span class="muted">Nothing yet.</span>`}</div></div>
+      <div class="card"><h3>Sources and disk</h3><p class="hint">Sources are only ever read.</p>
+      ${(s.sources || []).map(x => `<div style="margin-bottom:10px"><span class="eyebrow">${esc(x.alias)}</span><div class="path small" style="font-family:var(--mono)">${esc(x.path)}</div></div>`).join("")}
+      ${Object.entries(s.disk || {}).map(([k, d]) => `<div class="mt"><div style="display:flex;justify-content:space-between"><b>${k === "work" ? "Working files" : "Destination"}</b><span class="muted small">${fmtB(d.free)} free of ${fmtB(d.total)}</span></div>
+      <div class="bar" style="margin:8px 0 4px"><i style="width:${(1 - d.free / d.total) * 100}%;background:#0b1729"></i></div><div class="muted small" style="font-family:var(--mono);word-break:break-all">${esc(d.path)}</div></div>`).join("")}
+      </div></div>`;
+}
+function stepsHtml(s, idle) {
+  const order = ["check", "list", "fingerprint", "sort", "package"];
+  const i = s.phase === "done" ? 5 : order.indexOf(s.phase);
+  const h = s.hash || {};
+  const sub = {check: "sources, disk, rules", list: s.list?.files ? fmtN(s.list.files) + " files" : "names and sizes",
+    fingerprint: h.total_bytes ? Math.floor(h.done_bytes / h.total_bytes * 100) + "% of " + fmtB(h.total_bytes) : "SHA-256 each file",
+    sort: "outcome for every file", package: "manifest and reports"};
+  const nm = {check: "Check", list: "List", fingerprint: "Fingerprint", sort: "Sort", package: "Package"};
+  return `<div class="steps">${order.map((p, k) => {
+    const cls = idle ? "todo" : k < i ? "done" : k === i ? "now" : "todo";
+    const prog = p === "fingerprint" && h.total_bytes ? h.done_bytes / h.total_bytes * 100 : 0;
+    return `<div class="step ${cls}" style="--p:${prog}%"><i></i><b>${nm[p]}</b><span>${sub[p]}</span></div>`;
+  }).join("")}</div>`;
+}
+function outcomeAndNext(e, sm) {
+  const id = e.cfg.id, q = S.eng?.card?.open_questions || 0, man = S.eng?.card?.manifest;
+  const item = (done, title, text, btn) => `<div style="display:grid;grid-template-columns:28px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--ln2)">
+    <div class="ico" style="width:26px;height:26px;border-radius:50%;${done ? "background:var(--inc);color:#fff" : ""}">${ico(done ? "check" : "help")}</div>
+    <div><b>${title}</b><div class="muted small">${text}</div></div>${btn}</div>`;
+  return `<div class="grid g21 mt"><div class="card"><h3>Where everything went</h3><p class="hint">Every unique file has exactly one outcome, by size. ${fmtN(sm.duplicates.files)} duplicate copies (${fmtB(sm.duplicates.bytes)}) counted once.</p>
+    ${stack(sm.piles)}${legend(sm.piles)}</div>
+    <div class="card"><h3>Next steps</h3><p class="hint">From sorted archive to a package a buyer can verify.</p>
+    ${item(q === 0, "Owner answers the questions", q ? `${q} open question${q > 1 ? "s" : ""}` : "All answered", `<a class="btn sm" href="#/e/${id}/questions">Open</a>`)}
+    ${item(false, "Sort again with the answers", "Minutes; nothing is read again", `<button class="btn sm" data-eid="${id}" data-job="resort">Sort</button>`)}
+    ${item(!!man, "Build the package", man ? `${fmtN(man.files)} files · ${fmtB(man.bytes)}` : "Manifest, inventory, buyer profile", `<a class="btn sm" href="#/e/${id}/deliverables">Open</a>`)}
+    ${item(false, "Copy to the delivery drive", "Every file checked against its fingerprint", `<a class="btn sm" href="#/e/${id}/deliverables">Open</a>`)}
+    </div></div>`;
+}
+async function startJob(id, job) {
+  try {
+    await api(`/api/e/${id}/start`, {body: {job}});
+    toast({run: "Started", resort: "Sorting again with the latest answers", package: "Building the package", copy: "Copy started"}[job]);
+    if (!CUR.endsWith("/overview")) go(`#/e/${id}/overview`);
+  } catch (ex) { toast(ex.message); }
+}
+document.addEventListener("click", ev => {
+  const b = ev.target.closest("[data-job]");
+  if (b) startJob(b.dataset.eid, b.dataset.job);
+});
+
+// ---------------------------------------------------------------- questions
+async function pageQuestions(e) {
+  const id = e.cfg.id;
+  let qs = await api(`/api/e/${id}/questions`);
+  let tab = "open";
+  const draw = () => {
+    const open = qs.filter(q => !q.answer), done = qs.filter(q => q.answer);
+    const list = tab === "open" ? open : tab === "answered" ? done : qs;
+    main().innerHTML = header("Questions for the owner", `${open.length} open · ${done.length} answered`,
+      `<button class="btn pri" id="apply">${ico("refresh")}Apply answers</button>`) + `<div class="page">
+      <div class="tabs"><button data-t="open" class="${tab === "open" ? "on" : ""}">Open (${open.length})</button>
+      <button data-t="answered" class="${tab === "answered" ? "on" : ""}">Answered (${done.length})</button><button data-t="all" class="${tab === "all" ? "on" : ""}">All</button></div>
+      ${!qs.length ? `<div class="card empty"><h2>No questions yet</h2><p>Questions appear once the archive has been read and sorted.</p></div>` :
+      `<div class="card" style="padding:0">${list.map(q => `<div class="q ${q.answer ? "answered" : ""}" data-id="${q.id}">
+        <div><span class="kind">${{group: "Group of files", firm: "Organisation", folder: "Folder name", project: "Held project"}[q.kind]}</span>
+        <h4>${esc(q.title)}</h4><p>${esc(q.detail)} <span class="muted">· ${fmtB(q.bytes)}</span></p>
+        ${q.examples?.length ? `<div class="ex">${q.examples.map(x => `<div title="${esc(x)}">${esc(x)}</div>`).join("")}</div>` : ""}</div>
+        <div class="seg">${q.options.map(o => `<button class="${q.answer === o.value ? "on " + o.value : ""}" data-v="${o.value}">${esc(o.label)}</button>`).join("")}</div>
+      </div>`).join("") || `<p class="muted" style="padding:22px">Nothing here.</p>`}</div>`}
+      <p class="muted small mt">Answers are saved as you click. “Apply answers” sorts the archive again with them: minutes, and nothing is read again.</p></div>`;
+    $$(".tabs button").forEach(b => b.onclick = () => { tab = b.dataset.t; draw(); });
+    $("#apply").onclick = () => startJob(id, "resort");
+    $$(".q").forEach(row => $$("button", row).forEach(b => b.onclick = async () => {
+      const q = qs.find(x => x.id === row.dataset.id);
+      const clear = q.answer === b.dataset.v;
+      await api(`/api/e/${id}/answers`, {body: clear ? {id: q.id, clear: true} : {id: q.id, kind: q.kind, key: q.key, answer: b.dataset.v}});
+      q.answer = clear ? null : b.dataset.v;
+      S.eng.card.open_questions = qs.filter(x => !x.answer).length;
+      nav(S.eng, "questions");
+      draw();
+    }));
+  };
+  draw();
+}
+
+// ---------------------------------------------------------------- review
+async function pageReview(e) {
+  const id = e.cfg.id;
+  const sm = await api(`/api/e/${id}/summary`);
+  if (!sm.piles) {
+    main().innerHTML = header("Review", "") + `<div class="page"><div class="card empty"><h2>Nothing sorted yet</h2><p>Start reading on the Overview page. The review fills in once every file has an outcome.</p></div></div>`;
+    return;
+  }
+  const projects = await api(`/api/e/${id}/projects`);
+  const acc = sm.accounting;
+  main().innerHTML = header("Review", `Rules ${esc(sm.rules_version)} · sorted ${esc(sm.sorted_at)}`,
+    `<a class="btn" href="/api/e/${id}/download?area=results&name=owner_report.html&view=1" target="_blank">${ico("file")}Owner report</a>
+     <button class="btn pri" data-eid="${id}" data-job="resort">${ico("refresh")}Sort again</button>`) + `<div class="page">
+    <div class="grid g21"><div class="card"><h3>Outcomes</h3><p class="hint">${fmtN(sm.gross.files)} files found · ${fmtB(sm.gross.bytes)} · ${fmtN(sm.project_count)} projects</p>${stack(sm.piles)}${legend(sm.piles)}</div>
+    <div class="card"><h3>Every file accounted for</h3><table class="tbl"><tbody>
+      <tr><td>Read and fingerprinted</td><td class="n">${fmtN(acc.read)}</td></tr><tr><td>Set aside by rule, not read</td><td class="n">${fmtN(acc.set_aside_unread)}</td></tr>
+      <tr><td>Empty</td><td class="n">${fmtN(acc.empty)}</td></tr><tr><td>Unreadable</td><td class="n">${fmtN(acc.unreadable)}</td></tr>
+      <tr><td>Shortcuts not followed</td><td class="n">${fmtN(acc.links)}</td></tr>${acc.not_yet_read ? `<tr><td>Not read yet</td><td class="n">${fmtN(acc.not_yet_read)}</td></tr>` : ""}
+      <tr><td><b>Found</b></td><td class="n"><b>${fmtN(sm.gross.files)}</b></td></tr></tbody></table>
+      <div class="mt">${Object.entries(sm.checks).map(([k, v]) => `<div class="small" style="display:flex;gap:8px;margin:5px 0"><span class="${v ? "t-INCLUDE" : "t-THIRD_PARTY"}" style="font-weight:700">${v ? "✓" : "✗"}</span><span class="muted">${esc(k)}</span></div>`).join("")}</div></div></div>
+    <div class="card mt"><h3>Every rule and how much it decided</h3><p class="hint">Click a rule to see its files.</p><div class="scroll"><table class="tbl"><thead><tr><th>Outcome</th><th>Rule</th><th>Reason</th><th class="n">Files</th><th class="n">Size</th></tr></thead><tbody>
+      ${sm.by_rule.map(r => `<tr style="cursor:pointer" data-code="${esc(r.code)}" data-pile="${r.pile}"><td><span class="chip t-${r.pile}">${LABEL[r.pile]}</span></td><td><code>${esc(r.code)}</code></td><td>${esc(r.reason)}</td><td class="n">${fmtN(r.files)}</td><td class="n">${fmtB(r.bytes)}</td></tr>`).join("")}</tbody></table></div></div>
+    <div class="card mt"><div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:end"><div><h3>Projects</h3><p class="hint" style="margin:0">Override a whole project: clear it, hold it, or take it out.</p></div>
+      <input type="text" id="psearch" placeholder="Search projects" style="max-width:280px"></div>
+      <div class="scroll mt"><table class="tbl"><thead><tr><th>Project</th><th>Outcome mix</th><th class="n">Licensable</th><th class="n">Total</th><th>Decision</th></tr></thead><tbody id="prows"></tbody></table></div>
+      <div id="pmore"></div></div>
+    <div class="card mt" id="finder"><h3>Find files</h3><p class="hint">Search paths and organisation names across the sorted archive.</p>
+      <div class="inrow"><input type="text" id="fq" placeholder="e.g. A-101, Level 3, Smith Architects"><select id="fpile" style="max-width:180px"><option value="">All outcomes</option>${PILES.map(p => `<option value="${p}">${LABEL[p]}</option>`).join("")}</select>
+      <input type="text" id="fcode" placeholder="Rule" style="max-width:90px"><button class="btn pri" id="fgo">Search</button></div><div id="fres" class="mt"></div></div></div>`;
+  let shown = 60;
+  const drawProjects = () => {
+    const f = $("#psearch").value.toLowerCase();
+    const rows = projects.filter(p => !f || p.project.toLowerCase().includes(f));
+    $("#prows").innerHTML = rows.slice(0, shown).map(p => {
+      const tot = p.bytes || 1;
+      return `<tr><td>${esc(p.project)}</td><td><div class="mini">${PILES.map(k => `<i class="c-${k}" style="width:${p.piles[k][1] / tot * 100}%"></i>`).join("")}</div></td>
+      <td class="n">${fmtB(p.piles.INCLUDE[1])}</td><td class="n">${fmtB(p.bytes)}</td><td><select data-p="${esc(p.project)}">
+      ${[["", "By the rules"], ["include", "Clear (include)"], ["hold", "Hold"], ["not_for_sale", "Not for sale"], ["third_party", "Another party's"]].map(([v, l]) => `<option value="${v}" ${(p.override || "") === v ? "selected" : ""}>${l}</option>`).join("")}</select></td></tr>`;
+    }).join("");
+    $("#pmore").innerHTML = rows.length > shown ? `<button class="btn ghost mt" id="pm">Show more (${fmtN(rows.length - shown)})</button>` : "";
+    if ($("#pm")) $("#pm").onclick = () => { shown += 200; drawProjects(); };
+    $$("#prows select").forEach(sel => sel.onchange = async () => {
+      await api(`/api/e/${id}/project`, {body: {project: sel.dataset.p, answer: sel.value}});
+      projects.find(p => p.project === sel.dataset.p).override = sel.value;
+      toast("Saved. Sort again to apply.");
+    });
+  };
+  $("#psearch").oninput = () => { shown = 60; drawProjects(); };
+  drawProjects();
+  const find = async () => {
+    const qs = new URLSearchParams({q: $("#fq").value, pile: $("#fpile").value, code: $("#fcode").value.trim(), limit: 100});
+    try {
+      const r = await api(`/api/e/${id}/files?${qs}`);
+      $("#fres").innerHTML = `<p class="muted small">${fmtN(r.total)} files · ${fmtB(r.bytes)}${r.total > 100 ? " · largest 100 shown" : ""}</p><div class="scroll"><table class="tbl"><thead><tr><th>Path</th><th>Outcome</th><th>Why</th><th class="n">Size</th></tr></thead><tbody>
+      ${r.rows.map(x => `<tr><td class="path">${esc(x.root)}: ${esc(x.path)}${x.copies > 1 ? `<div class="muted small">${x.copies} copies</div>` : ""}</td><td><span class="chip t-${x.pile}">${LABEL[x.pile]}</span></td>
+      <td><code>${esc(x.code)}</code> ${esc(x.reason)}${x.firms ? `<div class="muted small">Names inside: ${esc(x.firms)}</div>` : ""}</td><td class="n">${fmtB(x.bytes)}</td></tr>`).join("")}</tbody></table></div>`;
+    } catch (ex) { $("#fres").innerHTML = `<div class="err">${esc(ex.message)}</div>`; }
+  };
+  $("#fgo").onclick = find;
+  $("#fq").onkeydown = ev => { if (ev.key === "Enter") find(); };
+  $$("tr[data-code]").forEach(tr => tr.onclick = () => { $("#fcode").value = tr.dataset.code; $("#fpile").value = tr.dataset.pile; $("#fq").value = ""; find(); $("#finder").scrollIntoView({behavior: "smooth"}); });
+}
+
+// ---------------------------------------------------------------- rules
+function condText(c) {
+  if (!c) return "";
+  return Object.entries(c).map(([k, v]) => k === "any" ? "any of (" + v.map(condText).join(" | ") + ")" :
+    Array.isArray(v) ? `${k} ${v.length > 3 ? `matches ${v.length} patterns` : "≈ " + v.join(", ")}` : typeof v === "boolean" ? (v ? k.replace(/_/g, " ") : "not " + k.replace(/_/g, " ")) : `${k} ${v}`).join(" and ");
+}
+async function pageRules(e) {
+  const id = e.cfg.id;
+  const r = await api(`/api/e/${id}/rules`);
+  main().innerHTML = header("Rules", r.error ? `<span class="t-THIRD_PARTY">${esc(r.error)}</span>` : `${esc(r.name)} · ${esc(r.version)} · ${r.rules.length} rules, first match wins`,
+    `<button class="btn" id="edit">${ico("sliders")}Edit rules file</button><button class="btn pri" data-eid="${id}" data-job="resort">${ico("refresh")}Sort again</button>`) + `<div class="page">
+    <div class="grid g21"><div class="card"><h3>In order</h3><p class="hint">Each file gets the outcome of the first rule that applies. Anything no rule catches is included as the owner's work.</p>
+      ${r.rules.map(x => `<div class="rule"><code>${esc(x.code)}</code><div><b>${esc(x.reason)}</b><div class="cond">when ${esc(condText(x.when))}${x.unless ? ` · unless ${esc(condText(x.unless))}` : ""}</div></div>
+      <span class="chip t-${x.pile}">${LABEL[x.pile]}</span></div>`).join("")}
+      <div class="rule"><code>S</code><div><b>Everything else: the owner's work</b><div class="cond">no rule applied</div></div><span class="chip t-INCLUDE">Include</span></div></div>
+    <div><div class="card"><h3>Test a path</h3><p class="hint">Type any path to see which rule decides it and why. Uses the real file when it has been read.</p>
+      <input type="text" id="tp" placeholder="23014 Smith St/Drawings/Architectural/A-101 Plan.pdf"><button class="btn pri mt" id="tgo">Explain</button><div id="tres"></div></div>
+      <div class="card mt"><h3>Sets and categories</h3><p class="hint">Named lists the rules use (folder names, numbering, extensions).</p>
+      ${Object.entries(r.sets || {}).map(([k, n]) => `<span class="tag" style="margin:0 6px 6px 0">@${esc(k)} · ${n}</span>`).join("")}
+      <div class="mt muted small">Categories: ${(r.categories || []).map(esc).join(" · ")}</div></div></div></div>
+    <div class="card mt" id="editor" style="display:none"><h3>Rules file</h3><p class="hint">TOML. Saved only if it is valid. The previous version is kept in rules_history.</p>
+      <textarea id="rt" rows="28" spellcheck="false">${esc(r.text)}</textarea><div id="rmsg"></div>
+      <div class="actions mt"><button class="btn pri" id="rsave">Validate and save</button><button class="btn" id="rtest">Test the path with this text</button></div></div></div>`;
+  $("#edit").onclick = () => { $("#editor").style.display = ""; $("#editor").scrollIntoView({behavior: "smooth"}); };
+  const explain = async text => {
+    try {
+      const x = await api(`/api/e/${id}/explain`, {body: {path: $("#tp").value, text}});
+      $("#tres").innerHTML = `<div class="explain"><span class="eyebrow">${x.known ? "Read file" : "Path only"}</span>
+        <div class="big2 ${x.pile ? "t-" + x.pile : ""}">${esc(x.label)}</div><div>${x.code ? `<code>${esc(x.code)}</code> ` : ""}${esc(x.reason)}</div>
+        <div class="muted small mt">Project ${esc(x.project)}${x.job ? " · job " + esc(x.job) : ""}${x.year ? " · " + x.year : ""} · ${esc(x.category)}${x.tags?.length ? " · " + x.tags.map(esc).join(", ") : ""}</div>
+        ${x.facts ? `<div class="muted small">Inside: ${x.facts.owner_hits} owner mention(s)${x.facts.firms ? " · " + esc(x.facts.firms) : ""}${x.facts.read ? "" : " · set aside unread"}</div>` : ""}</div>`;
+    } catch (ex) { $("#tres").innerHTML = `<div class="err">${esc(ex.message)}</div>`; }
+  };
+  $("#tgo").onclick = () => explain();
+  $("#tp").onkeydown = ev => { if (ev.key === "Enter") explain(); };
+  $("#rtest").onclick = () => explain($("#rt").value);
+  $("#rsave").onclick = async () => {
+    try {
+      const x = await api(`/api/e/${id}/rules`, {method: "PUT", body: {text: $("#rt").value}});
+      $("#rmsg").innerHTML = `<div class="okmsg">Saved: ${esc(x.version)}, ${x.rules.length} rules. Sort again to apply.</div>`;
+    } catch (ex) { $("#rmsg").innerHTML = `<div class="err">${esc(ex.message)}</div>`; }
+  };
+}
+
+// ---------------------------------------------------------------- deliverables
+async function pageDeliverables(e) {
+  const id = e.cfg.id;
+  const d = await api(`/api/e/${id}/deliverables`);
+  const m = d.manifest, p = d.package;
+  const label = {"manifest.csv": ["Manifest", "Every licensed file: project code, period, category, size, SHA-256"],
+    "manifest_info.json": ["Manifest summary", "Totals, figures, options and the manifest fingerprint"],
+    "buyer_profile.html": ["Buyer data profile", "What's in the package, for a prospective licensee. No names or prices"],
+    "project_inventory.csv": ["Project inventory", "One row per project code, ready for a provenance schedule"],
+    "exclusions.csv": ["Exclusions", "What was left out and why, by rule (counts only)"],
+    "owner_only/project_key.csv": ["Project key", "Project code → real project name"],
+    "owner_report.html": ["Owner report", "Every outcome and rule, accounting and checks"],
+    "run_log.txt": ["Run log", "Everything the run did, line by line"],
+    "summary.json": ["Sort summary", "Every figure behind the review, machine-readable"],
+    "questions.json": ["Questions", "The owner's questions with examples"]};
+  const row = f => {
+    const [t, s] = label[f.name] || [f.name.replace(/_/g, " ").replace(".csv", ""), "List with the reason for every file"];
+    const ext = f.name.split(".").pop().toUpperCase();
+    const view = /\.(html|json|txt)$/.test(f.name) ? "&view=1" : "";
+    return `<a class="frow" href="/api/e/${id}/download?area=${f.area}&name=${encodeURIComponent(f.name)}${view}" target="_blank"><span class="fi">${ext}</span>
+      <div><b>${esc(t)} ${f.name.startsWith("owner_only") ? `<span class="owneronly">· owner only</span>` : ""}</b><span>${esc(s)}</span></div><span class="muted small nowrap">${fmtB(f.bytes)}</span></a>`;
+  };
+  const buyerFiles = d.files.filter(f => f.area === "deliverables" && !f.name.startsWith("owner_only"));
+  const ownerFiles = d.files.filter(f => f.area !== "deliverables" || f.name.startsWith("owner_only"));
+  main().innerHTML = header("Deliverables", m ? `Package built ${esc(m.created)}` : "Build the package once the owner has answered the questions.",
+    `<button class="btn pri" id="build">${ico("box")}${m ? "Rebuild package" : "Build package"}</button>`) + `<div class="page">
+    ${m ? `<div class="grid g4"><div class="card tile"><div class="eyebrow">Files</div><b>${fmtN(m.files)}</b><span>unique, fingerprinted</span></div>
+      <div class="card tile"><div class="eyebrow">Size</div><b>${fmtB(m.bytes)}</b><span>in the package</span></div>
+      <div class="card tile"><div class="eyebrow">Projects</div><b>${fmtN(m.projects)}</b><span>coded P-0001…</span></div>
+      <div class="card tile"><div class="eyebrow">${esc(m.figures.metric_definition.label.replace(/^projects /, "Projects "))}</div><b>${fmtN(m.figures.drawings_and_engineering_projects)}</b><span>same-project presence</span></div></div>
+      <div class="card mt"><h3>Manifest fingerprint</h3><p class="hint">SHA-256 of manifest.csv. Quote it in the licence: any change to any file or row changes it.</p><div class="hash">${esc(m.manifest_sha256)}</div>
+      <div class="scroll mt"><table class="tbl"><thead><tr><th>Category</th>${m.figures.periods.map(x => `<th class="n">${esc(x)}</th>`).join("")}<th class="n">Files</th><th class="n">Size</th></tr></thead><tbody>
+      ${m.figures.categories.map(c => { const g = m.figures.grid[c]; const n = Object.values(g).reduce((a, v) => a + v[0], 0), b = Object.values(g).reduce((a, v) => a + v[1], 0);
+        return `<tr><td>${esc(c)}</td>${m.figures.periods.map(x => `<td class="n">${fmtN(g[x][0])}</td>`).join("")}<td class="n">${fmtN(n)}</td><td class="n">${fmtB(b)}</td></tr>`; }).join("")}</tbody></table></div></div>` : ""}
+    <div class="grid g2 mt"><div class="card files"><h3>For the buyer</h3><p class="hint">Safe to share: project codes only, no client or project names.</p>${buyerFiles.map(row).join("") || `<p class="muted">Not built yet.</p>`}</div>
+      <div class="card files"><h3>For the owner and Acquiry</h3><p class="hint">Contains real names. Keep private.</p>${ownerFiles.map(row).join("") || `<p class="muted">Appears after sorting.</p>`}</div></div>
+    <div class="grid g2 mt"><div class="card"><h3>Package settings</h3><p class="hint">Applied when the package is built.</p>
+      <label class="f"><span>Prepared for</span><input type="text" id="p_buyer" value="${esc(p.buyer)}" placeholder="Buyer's organisation (shown on the buyer profile)"></label>
+      <label class="f"><span>Title</span><input type="text" id="p_title" value="${esc(p.title)}" placeholder="Licensable archive: data profile"></label>
+      <label class="f"><span>Leave out these formats</span><input type="text" id="p_ext" value="${esc(p.exclude_ext.join(", "))}"><em>Comma-separated extensions, e.g. msg, eml, pst.</em></label>
+      <label class="f"><span>Leave out files decided by these rules</span><input type="text" id="p_codes" value="${esc(p.exclude_codes.join(", "))}" placeholder="e.g. M3"></label>
+      <label class="check"><input type="checkbox" id="p_held" ${p.include_held ? "checked" : ""}><span><b>Include held material</b><small>Only once the owner has cleared it in writing.</small></span></label>
+      <label class="check"><input type="checkbox" id="p_pseudo" ${p.pseudonymise ? "checked" : ""}><span><b>Replace project folder names with codes</b><small>Recommended until the licence is signed.</small></span></label>
+      <button class="btn mt" id="psave">Save settings</button></div>
+    <div class="card"><h3>Copy to the delivery drive</h3><p class="hint">Copies every packaged file, checks each against its fingerprint as it goes, and adds the manifest and buyer profile. The source is only read.</p>
+      <label class="f"><span>Destination</span><div class="inrow"><input type="text" id="c_to" value="${esc(d.copy_to)}" placeholder="E:\\"><button class="btn" id="c_b">${ico("folder")}</button></div></label>
+      <button class="btn dark" id="c_go" ${m ? "" : "disabled"}>${ico("copy")}Copy and verify</button>${m ? "" : `<p class="muted small">Build the package first.</p>`}</div></div></div>`;
+  $("#build").onclick = () => startJob(id, "package");
+  $("#psave").onclick = async () => {
+    await api(`/api/e/${id}`, {method: "PUT", body: {package: {buyer: $("#p_buyer").value, title: $("#p_title").value, exclude_ext: $("#p_ext").value,
+      exclude_codes: $("#p_codes").value, include_held: $("#p_held").checked, pseudonymise: $("#p_pseudo").checked}}});
+    toast("Saved. Rebuild the package to apply.");
+  };
+  $("#c_b").onclick = () => browse(pth => { $("#c_to").value = pth; });
+  $("#c_go").onclick = async () => {
+    await api(`/api/e/${id}`, {method: "PUT", body: {options: {copy_to: $("#c_to").value}}});
+    startJob(id, "copy");
+  };
+}
+
+// ---------------------------------------------------------------- settings
+async function pageSettings(e) {
+  const c = e.cfg, o = c.options, id = c.id;
+  const src = c.sources.map(s => ({path: s.path}));
+  const draw = () => {
+    main().innerHTML = header("Settings", `Engagement ${esc(id)} · created ${esc(c.created)}`, `<button class="btn pri" id="save">Save</button>`) + `<div class="page">
+      <div class="grid g2"><div class="card"><h3>Owner</h3><p class="hint">How the owner's own work is recognised.</p>
+        <label class="f"><span>Client</span><input type="text" id="s_client" value="${esc(c.client)}"></label>
+        <label class="f"><span>Legal and trading names</span><textarea id="s_names" rows="3">${esc(c.owner.names.join("\n"))}</textarea><em>Names inside files are found while reading: adding a name later applies to files read after that.</em></label>
+        <label class="f"><span>Short names</span><input type="text" id="s_tokens" value="${esc(c.owner.tokens.join(", "))}"></label></div>
+      <div class="card"><h3>Archive</h3><p class="hint">Folders read by this engagement (read-only).</p>
+        ${src.map((s, i) => `<div class="srcrow">${ico("folder")}<div class="path">${esc(s.path)}</div><button class="btn sm ghost" data-rm="${i}">Remove</button></div>`).join("")}
+        <div class="inrow"><input type="text" id="s_add" placeholder="Add a folder"><button class="btn" id="s_b">${ico("folder")}</button><button class="btn" id="s_a">Add</button></div>
+        <p class="muted small">Changing the folders lists again on the next run. Files already fingerprinted are not read again.</p></div></div>
+      <div class="grid g2 mt"><div class="card"><h3>Reading</h3>
+        <label class="check"><input type="radio" name="s_mode" value="fast" ${o.mode === "fast" ? "checked" : ""}><span><b>Fast</b><small>Set aside files already excluded by folder or name, without reading them.</small></span></label>
+        <label class="check"><input type="radio" name="s_mode" value="thorough" ${o.mode === "thorough" ? "checked" : ""}><span><b>Thorough</b><small>Read every file.</small></span></label>
+        <label class="check"><input type="checkbox" id="s_text" ${o.read_text ? "checked" : ""}><span><b>Read names inside documents</b><small>PDF and Office text and properties, to tell the owner's work from others'.</small></span></label>
+        <div class="grid g3"><label class="f"><span>Threads</span><input type="number" id="s_threads" value="${o.threads}" min="1" max="64"></label>
+        <label class="f"><span>Text limit (MB)</span><input type="number" id="s_pdf" value="${o.pdf_text_max_mb}" min="1"></label>
+        <label class="f"><span>Stall restart (min)</span><input type="number" id="s_stall" value="${o.stall_minutes}" min="2"></label></div>
+        <label class="f"><span>Gentle mode: speed limit (MB/s)</span><input type="number" id="s_max" value="${o.max_mb_s || 0}" min="0"><em>0 = as fast as the source allows. Set a limit to keep the server responsive during office hours.</em></label></div>
+      <div class="card"><h3>Progress and delivery</h3>
+        <label class="f"><span>Online progress copy folder</span><input type="text" id="s_snap" value="${esc(o.snapshot_dir)}" placeholder="optional: a synced folder"><em>A one-page progress view is written here every 5 minutes. Nothing is sent by this app.</em></label>
+        <label class="f"><span>Delivery drive</span><input type="text" id="s_copy" value="${esc(o.copy_to)}" placeholder="E:\\"></label>
+        <div class="muted small">Working files: <span style="font-family:var(--mono)">${esc(c.work || "engagements/" + id + "/work")}</span></div></div></div></div>`;
+    $$("[data-rm]").forEach(b => b.onclick = () => { src.splice(+b.dataset.rm, 1); draw(); });
+    $("#s_a").onclick = () => { if ($("#s_add").value.trim()) { src.push({path: $("#s_add").value.trim()}); draw(); } };
+    $("#s_b").onclick = () => browse(p => { src.push({path: p}); draw(); });
+    $("#save").onclick = async () => {
+      const split = s => s.split(/[\n,]+/).map(x => x.trim()).filter(Boolean);
+      try {
+        const r = await api(`/api/e/${id}`, {method: "PUT", body: {client: $("#s_client").value, owner: {names: split($("#s_names").value), tokens: split($("#s_tokens").value)},
+          sources: src, options: {mode: $("input[name=s_mode]:checked").value, read_text: $("#s_text").checked, threads: $("#s_threads").value,
+            pdf_text_max_mb: $("#s_pdf").value, max_mb_s: $("#s_max").value, stall_minutes: $("#s_stall").value, snapshot_dir: $("#s_snap").value, copy_to: $("#s_copy").value}}});
+        Object.assign(c, r.cfg);
+        toast("Settings saved");
+      } catch (ex) { toast(ex.message); }
+    };
+  };
+  draw();
+}
+
+boot();
+
+}
+</script>
+</body>
+</html>

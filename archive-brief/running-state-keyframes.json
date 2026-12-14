@@ -1,0 +1,622 @@
+{
+ "note": "Keyframes for the hero's animated run dashboard. Numbers match the web demo's simulated engagement (Riverbend Consulting Engineers, fictional).",
+ "static": {
+  "client": "Riverbend Consulting Engineers",
+  "preset": "Structural engineering",
+  "files_found": 1212480,
+  "data_found": "1.6 TB",
+  "set_aside_unread": 412300,
+  "threads": 4,
+  "sources": [
+   "\\\\RCE-NAS\\Projects",
+   "E:\\Archive 2008-2015"
+  ]
+ },
+ "steps": [
+  {
+   "key": "check",
+   "label": "Check",
+   "sub": "sources, disk, rules"
+  },
+  {
+   "key": "list",
+   "label": "List",
+   "sub": "1,212,480 files"
+  },
+  {
+   "key": "fingerprint",
+   "label": "Fingerprint",
+   "sub": "% of 1.1 TB"
+  },
+  {
+   "key": "sort",
+   "label": "Sort",
+   "sub": "outcome for every file"
+  },
+  {
+   "key": "package",
+   "label": "Package",
+   "sub": "manifest and reports"
+  }
+ ],
+ "now_reading_examples": [
+  "server: 23851 - Project/Site Inspections/23851-S113 Rev B.pdf",
+  "server: 24632 - Project/Computations/24632-S116 Rev B.pdf",
+  "server: 21407 - Project/Design Files/Strand7/Frame_21407.st7",
+  "archive: 14100 - Project/Drawings/Structural/14100-S104 Rev C.dwg",
+  "server: 19254 - Project/Revit/19254 Structure.rvt"
+ ],
+ "log_line_format": "2026-12-14 15:04:30    341,220/785,934 files, 469.0/1,080.0 GB, 40 MB/s, about 4.1 h left",
+ "outcomes_after_sort_example": {
+  "note": "from the finished test run (Harbourline Engineers, fictional), by size",
+  "Include_GB": 3.0,
+  "Review_MB": 0.97,
+  "Third_party_MB": 191,
+  "Held_MB": 58,
+  "Not_for_sale_MB": 1.7,
+  "Unreadable": 0
+ },
+ "keyframes": [
+  {
+   "t_seconds": 0.0,
+   "overall_pct": 4,
+   "phase": "fingerprint",
+   "done_bytes_gb": 0.0,
+   "total_gb": 1080.0,
+   "files_done": 0,
+   "files_total": 785934,
+   "time_left": "7h 17m",
+   "speed_mb_s": 40.0
+  },
+  {
+   "t_seconds": 0.8,
+   "overall_pct": 6,
+   "phase": "fingerprint",
+   "done_bytes_gb": 21.6,
+   "total_gb": 1080.0,
+   "files_done": 15718,
+   "files_total": 785934,
+   "time_left": "7h 09m",
+   "speed_mb_s": 41.4
+  },
+  {
+   "t_seconds": 1.6,
+   "overall_pct": 8,
+   "phase": "fingerprint",
+   "done_bytes_gb": 43.2,
+   "total_gb": 1080.0,
+   "files_done": 31437,
+   "files_total": 785934,
+   "time_left": "7h 00m",
+   "speed_mb_s": 42.5
+  },
+  {
+   "t_seconds": 2.4000000000000004,
+   "overall_pct": 10,
+   "phase": "fingerprint",
+   "done_bytes_gb": 64.8,
+   "total_gb": 1080.0,
+   "files_done": 47156,
+   "files_total": 785934,
+   "time_left": "6h 51m",
+   "speed_mb_s": 43.0
+  },
+  {
+   "t_seconds": 3.2,
+   "overall_pct": 12,
+   "phase": "fingerprint",
+   "done_bytes_gb": 86.4,
+   "total_gb": 1080.0,
+   "files_done": 62874,
+   "files_total": 785934,
+   "time_left": "6h 42m",
+   "speed_mb_s": 42.7
+  },
+  {
+   "t_seconds": 4.0,
+   "overall_pct": 13,
+   "phase": "fingerprint",
+   "done_bytes_gb": 108.0,
+   "total_gb": 1080.0,
+   "files_done": 78593,
+   "files_total": 785934,
+   "time_left": "6h 34m",
+   "speed_mb_s": 41.8
+  },
+  {
+   "t_seconds": 4.800000000000001,
+   "overall_pct": 15,
+   "phase": "fingerprint",
+   "done_bytes_gb": 129.6,
+   "total_gb": 1080.0,
+   "files_done": 94312,
+   "files_total": 785934,
+   "time_left": "6h 25m",
+   "speed_mb_s": 40.4
+  },
+  {
+   "t_seconds": 5.6000000000000005,
+   "overall_pct": 17,
+   "phase": "fingerprint",
+   "done_bytes_gb": 151.2,
+   "total_gb": 1080.0,
+   "files_done": 110030,
+   "files_total": 785934,
+   "time_left": "6h 16m",
+   "speed_mb_s": 38.9
+  },
+  {
+   "t_seconds": 6.4,
+   "overall_pct": 19,
+   "phase": "fingerprint",
+   "done_bytes_gb": 172.8,
+   "total_gb": 1080.0,
+   "files_done": 125749,
+   "files_total": 785934,
+   "time_left": "6h 07m",
+   "speed_mb_s": 37.7
+  },
+  {
+   "t_seconds": 7.2,
+   "overall_pct": 21,
+   "phase": "fingerprint",
+   "done_bytes_gb": 194.4,
+   "total_gb": 1080.0,
+   "files_done": 141468,
+   "files_total": 785934,
+   "time_left": "5h 59m",
+   "speed_mb_s": 37.1
+  },
+  {
+   "t_seconds": 8.0,
+   "overall_pct": 23,
+   "phase": "fingerprint",
+   "done_bytes_gb": 216.0,
+   "total_gb": 1080.0,
+   "files_done": 157186,
+   "files_total": 785934,
+   "time_left": "5h 50m",
+   "speed_mb_s": 37.1
+  },
+  {
+   "t_seconds": 8.8,
+   "overall_pct": 24,
+   "phase": "fingerprint",
+   "done_bytes_gb": 237.6,
+   "total_gb": 1080.0,
+   "files_done": 172905,
+   "files_total": 785934,
+   "time_left": "5h 41m",
+   "speed_mb_s": 37.9
+  },
+  {
+   "t_seconds": 9.600000000000001,
+   "overall_pct": 26,
+   "phase": "fingerprint",
+   "done_bytes_gb": 259.2,
+   "total_gb": 1080.0,
+   "files_done": 188624,
+   "files_total": 785934,
+   "time_left": "5h 32m",
+   "speed_mb_s": 39.2
+  },
+  {
+   "t_seconds": 10.4,
+   "overall_pct": 28,
+   "phase": "fingerprint",
+   "done_bytes_gb": 280.8,
+   "total_gb": 1080.0,
+   "files_done": 204342,
+   "files_total": 785934,
+   "time_left": "5h 24m",
+   "speed_mb_s": 40.6
+  },
+  {
+   "t_seconds": 11.200000000000001,
+   "overall_pct": 30,
+   "phase": "fingerprint",
+   "done_bytes_gb": 302.4,
+   "total_gb": 1080.0,
+   "files_done": 220061,
+   "files_total": 785934,
+   "time_left": "5h 15m",
+   "speed_mb_s": 42.0
+  },
+  {
+   "t_seconds": 12.0,
+   "overall_pct": 32,
+   "phase": "fingerprint",
+   "done_bytes_gb": 324.0,
+   "total_gb": 1080.0,
+   "files_done": 235780,
+   "files_total": 785934,
+   "time_left": "5h 06m",
+   "speed_mb_s": 42.8
+  },
+  {
+   "t_seconds": 12.8,
+   "overall_pct": 34,
+   "phase": "fingerprint",
+   "done_bytes_gb": 345.6,
+   "total_gb": 1080.0,
+   "files_done": 251498,
+   "files_total": 785934,
+   "time_left": "4h 57m",
+   "speed_mb_s": 43.0
+  },
+  {
+   "t_seconds": 13.600000000000001,
+   "overall_pct": 35,
+   "phase": "fingerprint",
+   "done_bytes_gb": 367.2,
+   "total_gb": 1080.0,
+   "files_done": 267217,
+   "files_total": 785934,
+   "time_left": "4h 49m",
+   "speed_mb_s": 42.4
+  },
+  {
+   "t_seconds": 14.4,
+   "overall_pct": 37,
+   "phase": "fingerprint",
+   "done_bytes_gb": 388.8,
+   "total_gb": 1080.0,
+   "files_done": 282936,
+   "files_total": 785934,
+   "time_left": "4h 40m",
+   "speed_mb_s": 41.2
+  },
+  {
+   "t_seconds": 15.200000000000001,
+   "overall_pct": 39,
+   "phase": "fingerprint",
+   "done_bytes_gb": 410.4,
+   "total_gb": 1080.0,
+   "files_done": 298654,
+   "files_total": 785934,
+   "time_left": "4h 31m",
+   "speed_mb_s": 39.8
+  },
+  {
+   "t_seconds": 16.0,
+   "overall_pct": 41,
+   "phase": "fingerprint",
+   "done_bytes_gb": 432.0,
+   "total_gb": 1080.0,
+   "files_done": 314373,
+   "files_total": 785934,
+   "time_left": "4h 22m",
+   "speed_mb_s": 38.4
+  },
+  {
+   "t_seconds": 16.8,
+   "overall_pct": 43,
+   "phase": "fingerprint",
+   "done_bytes_gb": 453.6,
+   "total_gb": 1080.0,
+   "files_done": 330092,
+   "files_total": 785934,
+   "time_left": "4h 14m",
+   "speed_mb_s": 37.4
+  },
+  {
+   "t_seconds": 17.6,
+   "overall_pct": 45,
+   "phase": "fingerprint",
+   "done_bytes_gb": 475.2,
+   "total_gb": 1080.0,
+   "files_done": 345810,
+   "files_total": 785934,
+   "time_left": "4h 05m",
+   "speed_mb_s": 37.0
+  },
+  {
+   "t_seconds": 18.400000000000002,
+   "overall_pct": 46,
+   "phase": "fingerprint",
+   "done_bytes_gb": 496.8,
+   "total_gb": 1080.0,
+   "files_done": 361529,
+   "files_total": 785934,
+   "time_left": "3h 56m",
+   "speed_mb_s": 37.4
+  },
+  {
+   "t_seconds": 19.200000000000003,
+   "overall_pct": 48,
+   "phase": "fingerprint",
+   "done_bytes_gb": 518.4,
+   "total_gb": 1080.0,
+   "files_done": 377248,
+   "files_total": 785934,
+   "time_left": "3h 47m",
+   "speed_mb_s": 38.4
+  },
+  {
+   "t_seconds": 20.0,
+   "overall_pct": 50,
+   "phase": "fingerprint",
+   "done_bytes_gb": 540.0,
+   "total_gb": 1080.0,
+   "files_done": 392967,
+   "files_total": 785934,
+   "time_left": "3h 38m",
+   "speed_mb_s": 39.8
+  },
+  {
+   "t_seconds": 20.8,
+   "overall_pct": 52,
+   "phase": "fingerprint",
+   "done_bytes_gb": 561.6,
+   "total_gb": 1080.0,
+   "files_done": 408685,
+   "files_total": 785934,
+   "time_left": "3h 30m",
+   "speed_mb_s": 41.3
+  },
+  {
+   "t_seconds": 21.6,
+   "overall_pct": 54,
+   "phase": "fingerprint",
+   "done_bytes_gb": 583.2,
+   "total_gb": 1080.0,
+   "files_done": 424404,
+   "files_total": 785934,
+   "time_left": "3h 21m",
+   "speed_mb_s": 42.4
+  },
+  {
+   "t_seconds": 22.400000000000002,
+   "overall_pct": 55,
+   "phase": "fingerprint",
+   "done_bytes_gb": 604.8,
+   "total_gb": 1080.0,
+   "files_done": 440123,
+   "files_total": 785934,
+   "time_left": "3h 12m",
+   "speed_mb_s": 43.0
+  },
+  {
+   "t_seconds": 23.200000000000003,
+   "overall_pct": 57,
+   "phase": "fingerprint",
+   "done_bytes_gb": 626.4,
+   "total_gb": 1080.0,
+   "files_done": 455841,
+   "files_total": 785934,
+   "time_left": "3h 03m",
+   "speed_mb_s": 42.8
+  },
+  {
+   "t_seconds": 24.0,
+   "overall_pct": 59,
+   "phase": "fingerprint",
+   "done_bytes_gb": 648.0,
+   "total_gb": 1080.0,
+   "files_done": 471560,
+   "files_total": 785934,
+   "time_left": "2h 55m",
+   "speed_mb_s": 42.0
+  },
+  {
+   "t_seconds": 24.8,
+   "overall_pct": 61,
+   "phase": "fingerprint",
+   "done_bytes_gb": 669.6,
+   "total_gb": 1080.0,
+   "files_done": 487279,
+   "files_total": 785934,
+   "time_left": "2h 46m",
+   "speed_mb_s": 40.6
+  },
+  {
+   "t_seconds": 25.6,
+   "overall_pct": 63,
+   "phase": "fingerprint",
+   "done_bytes_gb": 691.2,
+   "total_gb": 1080.0,
+   "files_done": 502997,
+   "files_total": 785934,
+   "time_left": "2h 37m",
+   "speed_mb_s": 39.1
+  },
+  {
+   "t_seconds": 26.400000000000002,
+   "overall_pct": 65,
+   "phase": "fingerprint",
+   "done_bytes_gb": 712.8,
+   "total_gb": 1080.0,
+   "files_done": 518716,
+   "files_total": 785934,
+   "time_left": "2h 28m",
+   "speed_mb_s": 37.9
+  },
+  {
+   "t_seconds": 27.200000000000003,
+   "overall_pct": 66,
+   "phase": "fingerprint",
+   "done_bytes_gb": 734.4,
+   "total_gb": 1080.0,
+   "files_done": 534435,
+   "files_total": 785934,
+   "time_left": "2h 20m",
+   "speed_mb_s": 37.1
+  },
+  {
+   "t_seconds": 28.0,
+   "overall_pct": 68,
+   "phase": "fingerprint",
+   "done_bytes_gb": 756.0,
+   "total_gb": 1080.0,
+   "files_done": 550153,
+   "files_total": 785934,
+   "time_left": "2h 11m",
+   "speed_mb_s": 37.1
+  },
+  {
+   "t_seconds": 28.8,
+   "overall_pct": 70,
+   "phase": "fingerprint",
+   "done_bytes_gb": 777.6,
+   "total_gb": 1080.0,
+   "files_done": 565872,
+   "files_total": 785934,
+   "time_left": "2h 02m",
+   "speed_mb_s": 37.7
+  },
+  {
+   "t_seconds": 29.6,
+   "overall_pct": 72,
+   "phase": "fingerprint",
+   "done_bytes_gb": 799.2,
+   "total_gb": 1080.0,
+   "files_done": 581591,
+   "files_total": 785934,
+   "time_left": "1h 53m",
+   "speed_mb_s": 39.0
+  },
+  {
+   "t_seconds": 30.400000000000002,
+   "overall_pct": 74,
+   "phase": "fingerprint",
+   "done_bytes_gb": 820.8,
+   "total_gb": 1080.0,
+   "files_done": 597309,
+   "files_total": 785934,
+   "time_left": "1h 45m",
+   "speed_mb_s": 40.4
+  },
+  {
+   "t_seconds": 31.200000000000003,
+   "overall_pct": 76,
+   "phase": "fingerprint",
+   "done_bytes_gb": 842.4,
+   "total_gb": 1080.0,
+   "files_done": 613028,
+   "files_total": 785934,
+   "time_left": "1h 36m",
+   "speed_mb_s": 41.8
+  },
+  {
+   "t_seconds": 32.0,
+   "overall_pct": 77,
+   "phase": "fingerprint",
+   "done_bytes_gb": 864.0,
+   "total_gb": 1080.0,
+   "files_done": 628747,
+   "files_total": 785934,
+   "time_left": "1h 27m",
+   "speed_mb_s": 42.7
+  },
+  {
+   "t_seconds": 32.800000000000004,
+   "overall_pct": 79,
+   "phase": "fingerprint",
+   "done_bytes_gb": 885.6,
+   "total_gb": 1080.0,
+   "files_done": 644465,
+   "files_total": 785934,
+   "time_left": "1h 18m",
+   "speed_mb_s": 43.0
+  },
+  {
+   "t_seconds": 33.6,
+   "overall_pct": 81,
+   "phase": "fingerprint",
+   "done_bytes_gb": 907.2,
+   "total_gb": 1080.0,
+   "files_done": 660184,
+   "files_total": 785934,
+   "time_left": "1h 10m",
+   "speed_mb_s": 42.5
+  },
+  {
+   "t_seconds": 34.4,
+   "overall_pct": 83,
+   "phase": "fingerprint",
+   "done_bytes_gb": 928.8,
+   "total_gb": 1080.0,
+   "files_done": 675903,
+   "files_total": 785934,
+   "time_left": "1h 01m",
+   "speed_mb_s": 41.4
+  },
+  {
+   "t_seconds": 35.2,
+   "overall_pct": 85,
+   "phase": "fingerprint",
+   "done_bytes_gb": 950.4,
+   "total_gb": 1080.0,
+   "files_done": 691621,
+   "files_total": 785934,
+   "time_left": "0h 52m",
+   "speed_mb_s": 40.0
+  },
+  {
+   "t_seconds": 36.0,
+   "overall_pct": 87,
+   "phase": "fingerprint",
+   "done_bytes_gb": 972.0,
+   "total_gb": 1080.0,
+   "files_done": 707340,
+   "files_total": 785934,
+   "time_left": "0h 43m",
+   "speed_mb_s": 38.5
+  },
+  {
+   "t_seconds": 36.800000000000004,
+   "overall_pct": 88,
+   "phase": "fingerprint",
+   "done_bytes_gb": 993.6,
+   "total_gb": 1080.0,
+   "files_done": 723059,
+   "files_total": 785934,
+   "time_left": "0h 35m",
+   "speed_mb_s": 37.5
+  },
+  {
+   "t_seconds": 37.6,
+   "overall_pct": 90,
+   "phase": "fingerprint",
+   "done_bytes_gb": 1015.2,
+   "total_gb": 1080.0,
+   "files_done": 738777,
+   "files_total": 785934,
+   "time_left": "0h 26m",
+   "speed_mb_s": 37.0
+  },
+  {
+   "t_seconds": 38.400000000000006,
+   "overall_pct": 92,
+   "phase": "fingerprint",
+   "done_bytes_gb": 1036.8,
+   "total_gb": 1080.0,
+   "files_done": 754496,
+   "files_total": 785934,
+   "time_left": "0h 17m",
+   "speed_mb_s": 37.3
+  },
+  {
+   "t_seconds": 39.2,
+   "overall_pct": 94,
+   "phase": "fingerprint",
+   "done_bytes_gb": 1058.4,
+   "total_gb": 1080.0,
+   "files_done": 770215,
+   "files_total": 785934,
+   "time_left": "0h 08m",
+   "speed_mb_s": 38.2
+  },
+  {
+   "t_seconds": 40.0,
+   "overall_pct": 96,
+   "phase": "fingerprint",
+   "done_bytes_gb": 1080.0,
+   "total_gb": 1080.0,
+   "files_done": 785934,
+   "files_total": 785934,
+   "time_left": "0h 00m",
+   "speed_mb_s": 39.6
+  }
+ ]
+}
